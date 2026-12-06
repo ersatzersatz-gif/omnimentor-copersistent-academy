@@ -1,0 +1,4351 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Nathanial Andrew Pierson &amp; Gemini (Co-Creators)" />
+  <meta name="description" content="OmniMentor: Free, Off-Grid &amp; Online, Multilingual, Accessible 3D Co-Persistent AI Teaching &amp; Thriving System — Co-Created by Nathanial Andrew Pierson &amp; Gemini" />
+  <title>OmniMentor: Co-Persistent Universal Academy</title>
+  
+  <style>
+/* ==========================================================================
+   OmniMentor: Co-Persistent Universal Academy — Universal Accessible Styles
+   Runs 100% Off-Grid across Windows, macOS, Linux, iOS, Android, & Web
+   ========================================================================== */
+
+:root {
+  --bg: #0b1020;
+  --bg-elevated: #131b33;
+  --card: #17213d;
+  --card-hover: #1e2b4f;
+  --border: #2a3b68;
+  --text: #eef3ff;
+  --text-muted: #9fb0d9;
+  --primary: #4fd1c5;
+  --primary-strong: #38b2ac;
+  --primary-fg: #061318;
+  --accent: #a78bfa;
+  --warm: #f6ad55;
+  --success: #48bb78;
+  --danger: #fc8181;
+  --focus-ring: #ffd166;
+  --font-scale: 1;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --line-height: 1.55;
+  --letter-spacing: 0em;
+  --word-spacing: 0em;
+  --radius: 12px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Theme Variants: Daylight, High-Contrast, OLED Off-Grid Battery Saver, Colorblind Safe */
+[data-theme="light"] {
+  --bg: #f4f7fc;
+  --bg-elevated: #ffffff;
+  --card: #ffffff;
+  --card-hover: #edf2fb;
+  --border: #cbd5e1;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --primary: #0d9488;
+  --primary-strong: #0f766e;
+  --primary-fg: #ffffff;
+  --accent: #6d28d9;
+  --warm: #d97706;
+  --success: #15803d;
+  --danger: #b91c1c;
+  --focus-ring: #ea580c;
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="hc-dark"] {
+  --bg: #000000;
+  --bg-elevated: #0a0a0a;
+  --card: #111111;
+  --card-hover: #1f1f1f;
+  --border: #ffffff;
+  --text: #ffffff;
+  --text-muted: #e5e5e5;
+  --primary: #00ffff;
+  --primary-strong: #00cccc;
+  --primary-fg: #000000;
+  --accent: #ffff00;
+  --warm: #ffae00;
+  --success: #00ff66;
+  --danger: #ff5555;
+  --focus-ring: #ffff00;
+}
+
+[data-theme="oled-offgrid"] {
+  --bg: #000000;
+  --bg-elevated: #05080c;
+  --card: #080d14;
+  --card-hover: #0f1824;
+  --border: #1c2e42;
+  --text: #d8e6f3;
+  --text-muted: #7f9bb8;
+  --primary: #2dd4bf;
+  --primary-strong: #14b8a6;
+  --primary-fg: #000000;
+  --accent: #38bdf8;
+  --warm: #fbbf24;
+  --success: #34d399;
+}
+
+[data-theme="deuteranopia"] {
+  --primary: #60a5fa;
+  --primary-strong: #3b82f6;
+  --primary-fg: #041024;
+  --accent: #f59e0b;
+  --warm: #fbbf24;
+  --success: #38bdf8;
+  --danger: #fb923c;
+}
+
+[data-theme="sensory-calm"] {
+  --bg: #182026;
+  --bg-elevated: #1f2930;
+  --card: #243038;
+  --card-hover: #2c3a44;
+  --border: #3a4b57;
+  --text: #e3e9ed;
+  --text-muted: #a3b3bf;
+  --primary: #8abeb7;
+  --primary-strong: #70a8a0;
+  --primary-fg: #10181b;
+  --accent: #b294bb;
+  --warm: #de935f;
+  --success: #8c9440;
+}
+
+/* Dyslexia & Lexical Ease Typography */
+body.dyslexia-mode {
+  --font-body: "OpenDyslexic", "Comic Sans MS", "Trebuchet MS", Verdana, sans-serif;
+  --line-height: 1.85;
+  --letter-spacing: 0.045em;
+  --word-spacing: 0.14em;
+}
+
+/* Reduced Motion */
+body.reduced-motion *,
+body.reduced-motion *::before,
+body.reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: calc(15px * var(--font-scale));
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: var(--line-height);
+  letter-spacing: var(--letter-spacing);
+  word-spacing: var(--word-spacing);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Skip Link for Screen Readers & Keyboard */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  background: var(--focus-ring);
+  color: #000;
+  font-weight: 700;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  z-index: 10000;
+}
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* Focus & Single-Switch Scan Highlighting */
+:focus-visible,
+.switch-scan-target {
+  outline: 3px solid var(--focus-ring) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px rgba(255, 209, 102, 0.28) !important;
+}
+
+/* Reading Ruler Overlay */
+#reading-ruler {
+  position: fixed;
+  left: 0;
+  width: 100vw;
+  height: 2.6rem;
+  background: rgba(79, 209, 197, 0.13);
+  border-top: 2px solid var(--primary);
+  border-bottom: 2px solid var(--primary);
+  pointer-events: none;
+  z-index: 9990;
+  display: none;
+}
+body.reading-ruler-on #reading-ruler {
+  display: block;
+}
+
+/* Dwell Click Progress Indicator */
+#dwell-ring {
+  position: fixed;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 4px solid var(--focus-ring);
+  pointer-events: none;
+  z-index: 9999;
+  display: none;
+  transform: translate(-50%, -50%);
+}
+
+/* Top Header Bar */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1.2rem;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-emblem {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  display: grid;
+  place-items: center;
+  color: #061318;
+  font-weight: 900;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.brand-subtitle {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+}
+.dot.offline {
+  background: var(--warm);
+}
+
+/* Primary Navigation Tabs */
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.55rem 1.2rem;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-tab {
+  appearance: none;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  padding: 0.48rem 0.9rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.nav-tab:hover {
+  background: var(--card);
+  color: var(--text);
+}
+
+.nav-tab[aria-selected="true"] {
+  background: var(--card);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* Main Workspace Grid */
+.workspace {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem 1.2rem 2rem;
+  max-width: 1680px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1024px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Left Mentor Dock (Always Present Co-Persistent Instructor) */
+.mentor-dock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.avatar-stage-wrap {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 30%, rgba(79, 209, 197, 0.16), rgba(11, 16, 32, 0.85));
+  border: 1px solid var(--border);
+}
+
+#avatar-canvas {
+  display: block;
+  width: 100%;
+  height: 235px;
+  cursor: grab;
+}
+#avatar-canvas:active {
+  cursor: grabbing;
+}
+
+.avatar-overlay-bar {
+  position: absolute;
+  bottom: 0.45rem;
+  left: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.35rem;
+  pointer-events: none;
+}
+
+.avatar-badge {
+  background: rgba(11, 16, 32, 0.82);
+  color: #eef3ff;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  pointer-events: auto;
+}
+
+.mentor-speech-box {
+  background: var(--bg-elevated);
+  border-inline-start: 3px solid var(--primary);
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.mentor-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* Buttons & Inputs */
+.btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  padding: 0.46rem 0.8rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  transition: transform 0.1s, background 0.15s, border-color 0.15s;
+}
+
+.btn:hover {
+  background: var(--card-hover);
+  border-color: var(--primary);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--primary-fg);
+  border-color: var(--primary);
+  font-weight: 700;
+}
+.btn-primary:hover {
+  background: var(--primary-strong);
+  color: var(--primary-fg);
+}
+
+.btn-accent {
+  background: rgba(167, 139, 250, 0.16);
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.btn-warm {
+  background: rgba(246, 173, 85, 0.16);
+  border-color: var(--warm);
+  color: var(--text);
+}
+
+.btn-sm {
+  padding: 0.28rem 0.55rem;
+  font-size: 0.76rem;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="url"],
+input[type="number"],
+textarea,
+select {
+  width: 100%;
+  background: var(--bg-elevated);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem;
+  font-family: inherit;
+  font-size: 0.88rem;
+}
+
+input[type="range"] {
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+/* Tab Views */
+.view-section {
+  display: none;
+  flex-direction: column;
+  gap: 1rem;
+}
+.view-section.active {
+  display: flex;
+}
+
+/* 3D Interactive Stage */
+.stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 1200px) {
+  .stage-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.viewport-3d-wrap {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: radial-gradient(circle at 50% 45%, #162240 0%, #070b16 100%);
+  min-height: 390px;
+}
+
+[data-theme="light"] .viewport-3d-wrap {
+  background: radial-gradient(circle at 50% 45%, #e2ecf9 0%, #cbd9ed 100%);
+}
+
+#sim3d-canvas {
+  display: block;
+  width: 100%;
+  height: 390px;
+  cursor: grab;
+  touch-action: none;
+}
+#sim3d-canvas:active {
+  cursor: grabbing;
+}
+
+.viewport-toolbar {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  right: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem;
+  pointer-events: none;
+}
+
+.viewport-toolbar > * {
+  pointer-events: auto;
+}
+
+.viewport-inspector {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 0.6rem;
+  right: 0.6rem;
+  background: rgba(11, 16, 32, 0.86);
+  color: #eef3ff;
+  border: 1px solid rgba(79, 209, 197, 0.4);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Course & Pillar Selector Pills */
+.pillar-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.6rem;
+}
+
+.pillar-card {
+  text-align: start;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem 0.85rem;
+  cursor: pointer;
+  color: var(--text);
+  font-family: inherit;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.pillar-card:hover {
+  background: var(--card-hover);
+}
+
+.pillar-card.selected {
+  border-color: var(--primary);
+  background: rgba(79, 209, 197, 0.11);
+}
+
+.pillar-tag {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.pillar-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-top: 0.2rem;
+}
+
+/* Depth Ladder (5 Adaptive Levels) */
+.depth-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.5rem 0;
+}
+
+.depth-chip {
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.depth-chip.active {
+  background: var(--primary);
+  color: var(--primary-fg);
+  border-color: var(--primary);
+}
+
+/* Zero-Failure Mastery Interactive Box */
+.mastery-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.9rem;
+}
+
+.choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+}
+
+.choice-btn {
+  text-align: start;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.choice-btn:hover {
+  border-color: var(--primary);
+}
+.choice-btn.mastered {
+  border-color: var(--success);
+  background: rgba(72, 187, 120, 0.15);
+}
+.choice-btn.pivoted {
+  border-color: var(--warm);
+  background: rgba(246, 173, 85, 0.13);
+}
+
+.pivot-reframe-box {
+  margin-top: 0.75rem;
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--primary);
+  background: rgba(79, 209, 197, 0.09);
+  font-size: 0.87rem;
+}
+
+/* Conversation / Tutor Feed */
+.chat-log {
+  max-height: 250px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.6rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.msg {
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  max-width: 92%;
+}
+.msg.mentor {
+  align-self: flex-start;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.msg.learner {
+  align-self: flex-end;
+  background: rgba(79, 209, 197, 0.18);
+  border: 1px solid var(--primary);
+}
+
+/* Grids for Studio, Research, Maslow & Accessibility */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.three-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.85rem;
+}
+
+.swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.color-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  cursor: pointer;
+}
+.color-swatch.active {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Maslow Pyramid & Cards */
+.maslow-tier {
+  border: 1px solid var(--border);
+  border-inline-start: 5px solid var(--primary);
+  background: var(--bg-elevated);
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+  margin-bottom: 0.55rem;
+}
+
+.output-blueprint {
+  white-space: pre-wrap;
+  font-family: var(--font-mono);
+  font-size: 0.81rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.85rem;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(79, 209, 197, 0.16);
+  color: var(--primary);
+}
+
+/* Bionic Lead-Bold Reading Helper */
+b.bionic-lead {
+  font-weight: 800;
+  color: var(--text);
+}
+
+@media print {
+  .app-header, .main-nav, .mentor-dock {
+    display: none !important;
+  }
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to interactive learning workspace</a>
+  <div id="reading-ruler" aria-hidden="true"></div>
+  <div id="dwell-ring" aria-hidden="true"></div>
+
+  <!-- Top Header -->
+  <header class="app-header" role="banner">
+    <div class="brand-group">
+      <div class="brand-emblem" aria-hidden="true">Ω</div>
+      <div>
+        <h1 id="app-title" class="brand-title">OmniMentor: Co-Persistent Universal Academy</h1>
+        <p id="app-sub" class="brand-subtitle">Zero-Cost • Off-Grid &amp; Online • Zero-Failure Mastery • All OS &amp; Abilities</p>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <span class="status-pill" title="Works 100% Off-Grid and enriches from Open Web when Online">
+        <span id="net-dot" class="dot"></span>
+        <span id="net-status-label">Online + Off-Grid Ready</span>
+      </span>
+      <span id="mastery-badge" class="status-pill">Mastered: 0 | Zero Failures</span>
+
+      <select id="lang-select" aria-label="Instruction Language" style="width:auto;"></select>
+
+      <select id="theme-select" aria-label="Visual &amp; Sensory Theme" style="width:auto;">
+        <option value="dark">Cosmic Dark</option>
+        <option value="light">Daylight</option>
+        <option value="hc-dark">High-Contrast AAA</option>
+        <option value="oled-offgrid">OLED Off-Grid Battery Saver</option>
+        <option value="deuteranopia">Colorblind Safe (Blue/Amber)</option>
+        <option value="sensory-calm">Sensory-Calm</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- Primary Navigation -->
+  <nav class="main-nav" role="tablist" aria-label="Academy Workspaces">
+    <button id="tab-learn" class="nav-tab" role="tab" aria-selected="true">
+      <span aria-hidden="true">🌐</span> <span id="tab-learn-lbl">3D Interactive Academy</span>
+    </button>
+    <button id="tab-avatar" class="nav-tab" role="tab" aria-selected="false">
+      <span aria-hidden="true">🧑🏽‍🏫</span> <span id="tab-avatar-lbl">Custom Instructor Studio</span>
+    </button>
+    <button id="tab-research" class="nav-tab" role="tab" aria-selected="false">
+      <span aria-hidden="true">🔬</span> <span id="tab-research-lbl">Research, Lab &amp; Grants</span>
+    </button>
+    <button id="tab-maslow" class="nav-tab" role="tab" aria-selected="false">
+      <span aria-hidden="true">🌱</span> <span id="tab-maslow-lbl">Sanctuary &amp; Income Engine</span>
+    </button>
+    <button id="tab-access" class="nav-tab" role="tab" aria-selected="false">
+      <span aria-hidden="true">♿</span> <span id="tab-access-lbl">Accessibility &amp; Co-Persistence</span>
+    </button>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main id="main-content" class="workspace">
+    <!-- Left Co-Persistent Instructor Dock -->
+    <aside class="mentor-dock" aria-label="Your Custom Co-Persistent Instructor">
+      <div class="panel">
+        <div class="avatar-stage-wrap">
+          <canvas id="avatar-canvas" tabindex="0" aria-label="3D Custom Instructor Avatar — drag horizontally or vertically to tilt"></canvas>
+          <div class="avatar-overlay-bar">
+            <span id="avatar-name-badge" class="avatar-badge">Dr. Amina</span>
+            <button id="quick-edit-avatar" type="button" class="btn btn-sm">Customize Avatar</button>
+          </div>
+        </div>
+
+        <div id="mentor-speech" class="mentor-speech-box" aria-live="polite" style="margin-top:0.75rem;">
+          Welcome! I am completely devoted to your learning progression.
+        </div>
+
+        <div class="mentor-controls-row" style="margin-top:0.65rem;">
+          <button id="btn-speak" type="button" class="btn btn-primary btn-sm">
+            🔊 <span id="btn-speak-lbl">Speak Lesson</span>
+          </button>
+          <button id="btn-stop-speak" type="button" class="btn btn-sm" title="Stop Audio">⏹</button>
+          <button id="btn-voice-in" type="button" class="btn btn-accent btn-sm">
+            🎙 <span id="btn-voice-lbl">Voice Input</span>
+          </button>
+          <button id="btn-instant-pivot" type="button" class="btn btn-warm btn-sm">
+            🔄 <span id="btn-pivot-lbl">Explain Another Way</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Socratic Conversational Tutor -->
+      <div class="panel">
+        <label for="chat-input">Ask Anything / Request Any Adaptation</label>
+        <div id="chat-log" class="chat-log" aria-live="polite"></div>
+        <div style="display:flex;gap:0.4rem;margin-top:0.5rem;">
+          <input id="chat-input" type="text" placeholder="Ask a question, say 'simpler', or 'teach me...' " />
+          <button id="btn-chat-send" type="button" class="btn btn-primary">Send</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Dynamic Views -->
+    <section>
+      <!-- VIEW 1: 3D INTERACTIVE ACADEMY & SELF-DESIGNING CURRICULUM -->
+      <div id="view-learn" class="view-section active">
+        <!-- Universal Self-Designing Subject Bar -->
+        <div class="panel" style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
+          <div style="flex:1;min-width:240px;">
+            <label for="custom-subject-input" style="margin-bottom:0.2rem;">
+              Universal Self-Designing Instructor (WSU AI Curriculum + Literally Any Subject on Earth)
+            </label>
+            <input id="custom-subject-input" type="text" placeholder="Type ANY subject to self-design a 3D interactive course (e.g., Solar Wiring, Music Theory, Quantum Physics, Gardening)..." />
+          </div>
+          <button id="btn-design-course" type="button" class="btn btn-primary" style="align-self:flex-end;">
+            Self-Design Course
+          </button>
+        </div>
+
+        <!-- Course Selector Strip -->
+        <div id="course-strip" class="pillar-strip" aria-label="Available Courses and Self-Designed Modules"></div>
+
+        <!-- Split 3D Stage & Adaptive Mastery Panel -->
+        <div class="stage-grid">
+          <!-- Rotating & Zoomable 3D Viewport -->
+          <div class="panel" style="display:flex;flex-direction:column;gap:0.75rem;">
+            <div class="viewport-3d-wrap">
+              <canvas id="sim3d-canvas" tabindex="0" aria-label="Interactive Rotating and Zoomable 3D Simulation — use mouse drag, pinch, scroll wheel, or arrow keys and +/- keys"></canvas>
+
+              <div class="viewport-toolbar">
+                <div style="display:flex;flex-wrap:wrap;gap:0.3rem;">
+                  <button id="btn-rot-left" type="button" class="btn btn-sm" title="Rotate Left">⟲</button>
+                  <button id="btn-rot-right" type="button" class="btn btn-sm" title="Rotate Right">⟳</button>
+                  <button id="btn-zoom-in" type="button" class="btn btn-sm" title="Zoom In">＋</button>
+                  <button id="btn-zoom-out" type="button" class="btn btn-sm" title="Zoom Out">－</button>
+                  <button id="btn-explode" type="button" class="btn btn-sm" title="Exploded 3D View">❖ Explode</button>
+                  <button id="btn-autorotate" type="button" class="btn btn-sm" title="Toggle Auto-Orbit">↻ Orbit</button>
+                  <button id="btn-reset-cam" type="button" class="btn btn-sm" title="Reset Camera">Reset</button>
+                </div>
+                <button id="btn-sonify" type="button" class="btn btn-accent btn-sm" title="Blind/Low-Vision 3D Audio Sonification">
+                  🎵 3D Audio
+                </button>
+              </div>
+
+              <div class="viewport-inspector">
+                <span id="node-inspector-text">Drag to rotate 360° • Scroll/Pinch to zoom • Click any 3D sphere to inspect!</span>
+              </div>
+            </div>
+
+            <!-- Real-Time 3D Simulation Controls -->
+            <div class="two-col">
+              <div>
+                <label id="label-slider-a" for="slider-a">Simulation Parameter A</label>
+                <input id="slider-a" type="range" min="0" max="100" value="62" />
+              </div>
+              <div>
+                <label id="label-slider-b" for="slider-b">Simulation Parameter B</label>
+                <input id="slider-b" type="range" min="0" max="100" value="55" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Adaptive Zero-Failure Instruction & Mastery -->
+          <div class="panel" style="display:flex;flex-direction:column;gap:0.8rem;">
+            <div>
+              <span id="live-web-badge" class="badge">100% Off-Grid Ready Module</span>
+              <h2 id="lesson-title" style="margin:0.35rem 0 0.25rem;font-size:1.25rem;"></h2>
+              <p id="lesson-summary" style="margin:0;font-size:0.86rem;color:var(--text-muted);"></p>
+            </div>
+
+            <div>
+              <label>Adaptive Cognitive Level (Customize Depth Anytime)</label>
+              <div id="depth-bar" class="depth-bar"></div>
+            </div>
+
+            <div id="lesson-content" style="background:var(--bg-elevated);padding:0.9rem;border-radius:8px;border:1px solid var(--border);font-size:0.93rem;"></div>
+
+            <div class="mastery-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+                <strong style="color:var(--primary);font-size:0.88rem;">Zero-Failure Mastery Discovery</strong>
+                <button id="btn-next-pivot" type="button" class="btn btn-warm btn-sm">Try Another Teaching Angle</button>
+              </div>
+              <p id="scenario-prompt" style="margin:0.45rem 0 0;font-size:0.88rem;"></p>
+              <div id="scenario-choices" class="choice-list"></div>
+              <div id="pivot-box" class="pivot-reframe-box" style="display:none;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: IDENTITY-AFFIRMING HUMAN & ANDROID AVATAR STUDIO -->
+      <div id="view-avatar" class="view-section">
+        <div class="panel">
+          <h2 style="margin-top:0;">Custom Human &amp; Android Instructor Studio</h2>
+          <p style="color:var(--text-muted);font-size:0.88rem;margin-top:0;">
+            Informed by developmental psychology (including the Clark &amp; Clark doll studies and culturally sustaining pedagogy), learners build deeper trust and self-efficacy when they choose an instructor whose identity, heritage, age, attire, or synthetic form resonates with them—never locked to a single default.
+          </p>
+
+          <label>One-Click Diverse Mentor &amp; Android Archetypes</label>
+          <div id="preset-strip" style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:1rem;"></div>
+
+          <div class="three-col">
+            <div>
+              <label for="av-name">Instructor Name</label>
+              <input id="av-name" type="text" value="Dr. Amina" />
+            </div>
+            <div>
+              <label for="av-archetype">Form (Human or Android)</label>
+              <select id="av-archetype">
+                <option value="human">Human Educator</option>
+                <option value="android">Empathetic Bio-Android</option>
+                <option value="hologram">Luminous Hologram</option>
+                <option value="companion-bot">Child-Friendly Companion Robot</option>
+              </select>
+            </div>
+            <div>
+              <label for="av-heritage">Cultural / Ethnic / Tribal / Racial Presentation</label>
+              <select id="av-heritage">
+                <option value="afro-diasporic">African / Afro-Diasporic</option>
+                <option value="indigenous-first-nations">Indigenous / First Nations / Native</option>
+                <option value="east-asian">East &amp; Southeast Asian</option>
+                <option value="south-asian">South Asian</option>
+                <option value="mena">Middle Eastern / North African</option>
+                <option value="latine">Latine / Mesoamerican / Andean</option>
+                <option value="pacific-islander">Pacific Islander / Pasifika</option>
+                <option value="european">European / Mediterranean</option>
+                <option value="multiracial">Multiracial / Global Blend</option>
+                <option value="synth-iridescent">Cybernetic / Iridescent Chassis</option>
+              </select>
+            </div>
+
+            <div>
+              <label>Complexion / Chassis Palette &amp; Custom Tone</label>
+              <div id="skin-swatches" class="swatch-row" style="margin-bottom:0.4rem;"></div>
+              <input id="av-skin-color" type="color" value="#6b3e26" style="height:36px;width:100%;cursor:pointer;" />
+            </div>
+
+            <div>
+              <label for="av-age">Age Presentation</label>
+              <select id="av-age">
+                <option value="child-peer">Peer Child / Youth Buddy (8–14)</option>
+                <option value="young-adult">Near-Peer Young Adult (19–26)</option>
+                <option value="educator">Warm Mentor / Educator (30–48)</option>
+                <option value="professor">Seasoned Professor / Artisan (50–64)</option>
+                <option value="wise-elder">Wise Elder / Grandparental Sage (65+)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="av-hair">Hair, Braids, Headwear &amp; Crown</label>
+              <select id="av-hair">
+                <option value="locs-braids">Braids / Locs</option>
+                <option value="afro">Natural Afro Crown</option>
+                <option value="twin-braids">Traditional Twin Braids</option>
+                <option value="flowing">Long Flowing</option>
+                <option value="short-taper">Short Taper / Cropped</option>
+                <option value="top-bun">Scholar Top Bun</option>
+                <option value="hijab">Hijab / Headscarf</option>
+                <option value="turban">Turban / Cultural Wrap</option>
+                <option value="cyber-crest">Android Neural Crest</option>
+                <option value="none">Bald / Smooth Chassis</option>
+              </select>
+              <label for="av-hair-color" style="margin-top:0.4rem;">Hair / Crest Color</label>
+              <input id="av-hair-color" type="color" value="#1b1716" style="height:32px;width:100%;" />
+            </div>
+
+            <div>
+              <label for="av-outfit">Clothing &amp; Style</label>
+              <select id="av-outfit">
+                <option value="woven-traditional">Traditional Cultural Woven Attire</option>
+                <option value="lab-coat">Research Scientist Lab Coat</option>
+                <option value="academic-regalia">University Regalia</option>
+                <option value="cozy-sweater">Warm Cozy Cardigan</option>
+                <option value="streetwear">Casual Hoodie / Streetwear</option>
+                <option value="exo-suit">Futuristic Cyber Exo-Suit</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="av-outfit-color">Primary Attire Color</label>
+              <input id="av-outfit-color" type="color" value="#2b6cb0" style="height:36px;width:100%;" />
+              <label for="av-accent-color" style="margin-top:0.4rem;">Woven Trim / Headwear / Frame Color</label>
+              <input id="av-accent-color" type="color" value="#f6ad55" style="height:36px;width:100%;" />
+            </div>
+
+            <div>
+              <label for="av-eyewear">Eyewear &amp; Visors</label>
+              <select id="av-eyewear">
+                <option value="scholar-frames">Scholar Frames</option>
+                <option value="round-glasses">Round Glasses</option>
+                <option value="ar-visor">AR Holographic Visor</option>
+                <option value="none">None</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="av-voice-select">Synthesized Voice</label>
+              <select id="av-voice-select"></select>
+              <button id="btn-test-voice" type="button" class="btn btn-primary btn-sm" style="margin-top:0.5rem;">
+                🔊 Test Custom Voice
+              </button>
+            </div>
+
+            <div>
+              <label for="av-voice-rate">Speaking Pace</label>
+              <input id="av-voice-rate" type="range" min="0.65" max="1.45" step="0.05" value="1.0" />
+              <label for="av-voice-pitch">Voice Pitch</label>
+              <input id="av-voice-pitch" type="range" min="0.65" max="1.45" step="0.05" value="1.0" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 3: GRADUATE RESEARCH, INTERDISCIPLINARY LABS & GRANT ARCHITECT -->
+      <div id="view-research" class="view-section">
+        <div class="two-col">
+          <div class="panel">
+            <h2 style="margin-top:0;">Open-Science Discovery &amp; WSU/PNNL Interdisciplinary Lab</h2>
+            <p style="font-size:0.86rem;color:var(--text-muted);">
+              Performs and mentors every research duty of the WSU EECS AI faculty role—connecting core AI with AgAID precision agriculture, PNNL power grids, CySER cybersecurity, HPC, and EDA, plus live OpenAlex/Wikipedia search when online.
+            </p>
+            <label for="research-query">Live Literature &amp; Tool Search (Online OpenAlex + Off-Grid Synthesis)</label>
+            <div style="display:flex;gap:0.45rem;margin-bottom:0.85rem;">
+              <input id="research-query" type="text" placeholder="e.g., Embodied AI precision irrigation, microgrid fault detection..." />
+              <button id="btn-research-search" type="button" class="btn btn-primary">Search</button>
+            </div>
+
+            <label for="res-domain">Research Focus / Thesis Domain</label>
+            <input id="res-domain" type="text" value="Off-Grid Embodied AI & Resilient Smart Microgrids" style="margin-bottom:0.55rem;" />
+
+            <label for="res-problem">Scientific Bottleneck Addressed</label>
+            <input id="res-problem" type="text" value="High compute cost and out-of-distribution sensor noise in rural deployments" style="margin-bottom:0.55rem;" />
+
+            <label for="res-impact">Land-Grant &amp; Global Community Benefit</label>
+            <input id="res-impact" type="text" value="Zero-cost agricultural sustainability, clean energy reliability, and open education" style="margin-bottom:0.75rem;" />
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+              <button id="btn-gen-paper" type="button" class="btn btn-primary">Architect Top-Tier Paper &amp; Ablations</button>
+              <button id="btn-gen-grant" type="button" class="btn btn-accent">Architect NSF / USDA / DOE Grant</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin-top:0;">Generated Research / Grant / Literature Dossier</h3>
+            <div id="research-output" class="output-blueprint">Click "Search", "Architect Top-Tier Paper", or "Architect Grant" to generate a publication-grade research plan or fetch live open-access literature.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 4: MASLOW'S HIERARCHY SANCTUARY & STUDENT INCOME ENGINE -->
+      <div id="view-maslow" class="view-section">
+        <div class="two-col">
+          <div class="panel">
+            <h2 style="margin-top:0;">Maslow's Hierarchy Interference Anticipator &amp; Sanctuary</h2>
+            <p style="font-size:0.86rem;color:var(--text-muted);">
+              Nobody can study differential equations while hungry, exhausted, or worried about rent. Slide any need below—OmniMentor automatically adapts lesson gentleness and surfaces concrete off-grid &amp; local succor. (100% private on your device.)
+            </p>
+
+            <div style="display:grid;gap:0.5rem;margin-bottom:0.8rem;">
+              <div>
+                <label for="m-phys">1. Physiological (Food, Water, Sleep, Energy): 1 = Urgent Need, 10 = Rested &amp; Nourished</label>
+                <input id="m-phys" type="range" min="1" max="10" value="7" />
+              </div>
+              <div>
+                <label for="m-safe">2. Financial &amp; Environmental Safety (Bills, Shelter, Calm Space)</label>
+                <input id="m-safe" type="range" min="1" max="10" value="7" />
+              </div>
+              <div>
+                <label for="m-belong">3. Belonging &amp; Supportive Community</label>
+                <input id="m-belong" type="range" min="1" max="10" value="8" />
+              </div>
+              <div>
+                <label for="m-esteem">4. Esteem &amp; Freedom from Academic Shame</label>
+                <input id="m-esteem" type="range" min="1" max="10" value="8" />
+              </div>
+              <div>
+                <label for="m-actual">5. Creative Purpose &amp; Self-Actualization</label>
+                <input id="m-actual" type="range" min="1" max="10" value="9" />
+              </div>
+            </div>
+
+            <div id="maslow-diagnosis" class="pivot-reframe-box" style="margin-bottom:0.75rem;"></div>
+            <button id="btn-breath-reset" type="button" class="btn btn-accent btn-sm" style="margin-bottom:0.85rem;">
+              🌬 Guided 4-7-8 Somatic &amp; Audio Calm Reset
+            </button>
+
+            <div id="maslow-playbook"></div>
+          </div>
+
+          <!-- Student Income & Livelihood Generator -->
+          <div class="panel">
+            <h2 style="margin-top:0;">Ethical Student Income &amp; Livelihood Innovator</h2>
+            <p style="font-size:0.86rem;color:var(--text-muted);">
+              Turns what you are learning right now into debt-free, zero-capital income—whether you are off-grid in a rural town or connected online—complete with outreach templates.
+            </p>
+
+            <label for="inc-skill">Skill / Module to Monetize Ethically (Blank = Current Active Course)</label>
+            <input id="inc-skill" type="text" placeholder="e.g., Off-Grid Solar & AI Setup, Multilingual Tutoring, Web Automation..." style="margin-bottom:0.55rem;" />
+
+            <div class="two-col" style="margin-bottom:0.7rem;">
+              <div>
+                <label for="inc-env">Operating Environment</label>
+                <select id="inc-env">
+                  <option value="hybrid">Hybrid (Local + Online)</option>
+                  <option value="offgrid">100% Off-Grid / Local Community</option>
+                  <option value="online">100% Remote / Online</option>
+                </select>
+              </div>
+              <div>
+                <label for="inc-hours">Available Hours / Week</label>
+                <input id="inc-hours" type="number" min="2" max="40" value="6" />
+              </div>
+            </div>
+
+            <div style="display:flex;gap:0.5rem;margin-bottom:0.75rem;">
+              <button id="btn-gen-income" type="button" class="btn btn-primary">Generate Livelihood Blueprint</button>
+              <button id="btn-copy-income" type="button" class="btn">Copy Flyer / Plan</button>
+            </div>
+
+            <div id="income-output" class="output-blueprint">Click "Generate Livelihood Blueprint" to create a zero-startup-cost income plan and ready-to-use community/client pitch tailored to your skills.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 5: UNIVERSAL ACCESSIBILITY & CO-PERSISTENCE -->
+      <div id="view-access" class="view-section">
+        <div class="two-col">
+          <div class="panel">
+            <h2 style="margin-top:0;">Multi-Modal Accessibility &amp; Adaptive I/O Hub</h2>
+            <p style="font-size:0.86rem;color:var(--text-muted);">
+              Engineered for full inclusion across visual, auditory, motor, speech, and neurodivergent needs.
+            </p>
+
+            <label for="acc-font-scale">UI &amp; Text Scale (85% – 145%)</label>
+            <input id="acc-font-scale" type="range" min="85" max="145" value="100" style="margin-bottom:0.75rem;" />
+
+            <div style="display:grid;gap:0.55rem;font-size:0.9rem;">
+              <label style="display:flex;align-items:center;gap:0.5rem;color:var(--text);">
+                <input id="acc-dyslexia" type="checkbox" /> Dyslexia-Friendly Spacing &amp; Typography
+              </label>
+              <label style="display:flex;align-items:center;gap:0.5rem;color:var(--text);">
+                <input id="acc-bionic" type="checkbox" /> Bionic Lead-Bold Reading Anchors
+              </label>
+              <label style="display:flex;align-items:center;gap:0.5rem;color:var(--text);">
+                <input id="acc-ruler" type="checkbox" /> Horizontal Reading Focus Guide Bar
+              </label>
+              <label style="display:flex;align-items:center;gap:0.5rem;color:var(--text);">
+                <input id="acc-reduced-motion" type="checkbox" /> Reduced Motion / Freeze Background Animations
+              </label>
+              <label style="display:flex;align-items:center;gap:0.5rem;color:var(--text);">
+                <input id="acc-switch-scan" type="checkbox" /> <strong>Single-Switch Auto-Scanning Mode</strong> (Press Space/Enter when halo lands)
+              </label>
+              <label style="display:flex;align-items:center;gap:0.5rem;color:var(--text);">
+                <input id="acc-dwell" type="checkbox" /> <strong>Dwell-Click Mode</strong> (Hover 1.1s to click — Eye-Tracker &amp; Tremor Friendly)
+              </label>
+              <label style="display:flex;align-items:center;gap:0.5rem;color:var(--text);">
+                <input id="acc-sonify" type="checkbox" /> <strong>3D Spatial Audio Sonification</strong> (Hear 3D geometry in stereo pitch)
+              </label>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2 style="margin-top:0;">Co-Persistence, Sharing &amp; Off-Grid Local AI Bridge</h2>
+            <p style="font-size:0.86rem;color:var(--text-muted);">
+              Your custom mentor, mastery milestones, and self-designed courses co-persist locally without any cloud lock-in. Share capsules freely with study partners or connect a free local LLM (e.g., Ollama).
+            </p>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+              <button id="btn-export-state" type="button" class="btn btn-primary">Export .copersist.json Capsule</button>
+              <label class="btn" style="margin:0;cursor:pointer;">
+                Import Capsule <input id="file-import-state" type="file" accept=".json" style="display:none;" />
+              </label>
+              <button id="btn-share-link" type="button" class="btn btn-accent">Create Shareable Seed Link</button>
+            </div>
+
+            <label for="share-link-box">Shareable Course &amp; Mentor Seed URL</label>
+            <input id="share-link-box" type="text" readonly placeholder="Click 'Create Shareable Seed Link' to copy a portable URL..." style="margin-bottom:0.75rem;" />
+
+            <label for="ollama-url">Optional Off-Grid Local LLM Endpoint (Zero-Cost Ollama / llama.cpp)</label>
+            <input id="ollama-url" type="url" placeholder="http://localhost:11434/api/chat (optional)" style="margin-bottom:0.75rem;" />
+
+            <label>Co-Persistence Activity Ledger</label>
+            <div id="copersist-log" class="output-blueprint" style="max-height:130px;">Ready — state persisted locally &amp; synced across peer tabs.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="text-align:center;padding:1rem 1.2rem 1.8rem;color:var(--text-muted);font-size:0.8rem;border-top:1px solid var(--border);">
+    <strong>OmniMentor: Co-Persistent Universal Academy</strong> • Co-Created by <strong>Nathanial Andrew Pierson &amp; Gemini</strong> • Released Freely ($0 Forever, MIT Open Educational Commons) for All Humanity
+  </footer>
+
+  <script>
+/* ==========================================================================
+   OmniMentor Multilingual Localization & Cultural Affirmation Engine
+   Supports 14 Major World Languages + RTL + Indigenous Land-Grant Greeting
+   ========================================================================== */
+
+(function (global) {
+  "use strict";
+
+  const LANGUAGES = [
+    { code: "en-US", label: "English", rtl: false },
+    { code: "es-ES", label: "Español (Spanish)", rtl: false },
+    { code: "zh-CN", label: "中文 (Mandarin)", rtl: false },
+    { code: "hi-IN", label: "हिन्दी (Hindi)", rtl: false },
+    { code: "ar-SA", label: "العربية (Arabic)", rtl: true },
+    { code: "fr-FR", label: "Français (French)", rtl: false },
+    { code: "pt-BR", label: "Português (Portuguese)", rtl: false },
+    { code: "bn-BD", label: "বাংলা (Bengali)", rtl: false },
+    { code: "ru-RU", label: "Русский (Russian)", rtl: false },
+    { code: "ja-JP", label: "日本語 (Japanese)", rtl: false },
+    { code: "de-DE", label: "Deutsch (German)", rtl: false },
+    { code: "ko-KR", label: "한국어 (Korean)", rtl: false },
+    { code: "sw-KE", label: "Kiswahili (Swahili)", rtl: false },
+    { code: "vi-VN", label: "Tiếng Việt (Vietnamese)", rtl: false }
+  ];
+
+  const STRINGS = {
+    "en-US": {
+      appTitle: "OmniMentor: Co-Persistent Universal Academy",
+      appSub: "Zero-Cost • Off-Grid & Online • Zero-Failure Mastery • All OS & Abilities",
+      tabLearn: "3D Interactive Academy",
+      tabAvatar: "Custom Instructor Studio",
+      tabResearch: "Research, Lab & Grants",
+      tabMaslow: "Sanctuary & Income Engine",
+      tabAccess: "Accessibility & Co-Persistence",
+      speakBtn: "Speak Lesson",
+      listenBtn: "Voice Input",
+      pivotBtn: "Explain Another Way",
+      welcome: "Welcome, co-explorer! I am 100% devoted to your growth. There are zero failing grades here—if anything feels unclear, I will invent a new visual, story, or hands-on path until it clicks!",
+      designPlaceholder: "Type ANY subject to self-design a 3D interactive course (e.g., Solar Wiring, Music Theory, Quantum Physics, Gardening)...",
+      designBtn: "Self-Design Course"
+    },
+    "es-ES": {
+      appTitle: "OmniMentor: Academia Universal Co-Persistente",
+      appSub: "Costo Cero • Sin Red y En Línea • Aprendizaje Sin Fracaso • Para Todos",
+      tabLearn: "Academia Interactiva 3D",
+      tabAvatar: "Estudio de Avatar",
+      tabResearch: "Investigación y Becas",
+      tabMaslow: "Santuario e Ingresos",
+      tabAccess: "Accesibilidad y Co-Persistencia",
+      speakBtn: "Leer en Voz Alta",
+      listenBtn: "Voz / Dictado",
+      pivotBtn: "Explicar de Otra Forma",
+      welcome: "¡Bienvenido! Estoy totalmente dedicado a tu aprendizaje. Aquí nunca repruebas: si algo no queda claro, encontraré una nueva historia, modelo 3D o práctica hasta que funcione para ti.",
+      designPlaceholder: "Escribe CUALQUIER tema para autodiseñar un curso 3D interactivo...",
+      designBtn: "Autodiseñar Curso"
+    },
+    "zh-CN": {
+      appTitle: "OmniMentor · 共生全科互动学院",
+      appSub: "完全免费 • 离线/在线双模 • 零失败掌握式教学 • 全平台无障碍",
+      tabLearn: "3D 互动课堂",
+      tabAvatar: "导师形象定制",
+      tabResearch: "科研与基金工坊",
+      tabMaslow: "身心护航与创收引擎",
+      tabAccess: "无障碍与共生同步",
+      speakBtn: "语音朗读",
+      listenBtn: "语音输入",
+      pivotBtn: "换一种方式讲解",
+      welcome: "欢迎你，学习伙伴！我全心全意陪伴你的成长。这里永远没有不及格——如果任何概念不够清晰，我会立刻切换3D演示、生活比喻或动手实验，直到你彻底掌握！",
+      designPlaceholder: "输入任何你想学的学科，自动生成3D互动课程（如太阳能电路、乐理、量子物理、园艺）...",
+      designBtn: "自主生成课程"
+    },
+    "hi-IN": {
+      appTitle: "OmniMentor: सह-स्थायी सार्वभौमिक अकादमी",
+      appSub: "निःशुल्क • ऑफ़-ग्रिड और ऑनलाइन • शून्य-विफलता शिक्षण • सभी के लिए सुलभ",
+      tabLearn: "3D इंटरैक्टिव अकादमी",
+      tabAvatar: "अवतार स्टूडियो",
+      tabResearch: "शोध और अनुदान लैब",
+      tabMaslow: "जीवन सहायता और आय इंजन",
+      tabAccess: "सुलभता और साझाकरण",
+      speakBtn: "सुनें",
+      listenBtn: "बोलकर पूछें",
+      pivotBtn: "दूसरे तरीके से समझाएं",
+      welcome: "स्वागत है! मैं पूरी तरह आपकी सीखने की यात्रा के लिए समर्पित हूँ। यहाँ कोई छात्र कभी फेल नहीं होता—जब तक समझ न आए, मैं नया 3D दृश्य या उदाहरण खोजता रहूँगा!",
+      designPlaceholder: "कोई भी विषय लिखें और तुरंत 3D इंटरैक्टिव कोर्स बनाएं...",
+      designBtn: "कोर्स डिज़ाइन करें"
+    },
+    "ar-SA": {
+      appTitle: "أومني منتور: الأكاديمية العالمية التشاركية",
+      appSub: "مجاني بالكامل • يعمل بدون إنترنت ومع الإنترنت • تعليم بلا رسوب • شامل للجميع",
+      tabLearn: "الأكاديمية التفاعلية ثلاثية الأبعاد",
+      tabAvatar: "استوديو تصميم المعلم",
+      tabResearch: "البحث العلمي والمنح",
+      tabMaslow: "التوازن المعيشي وابتكار الدخل",
+      tabAccess: "إمكانية الوصول والمشاركة",
+      speakBtn: "نطق الدرس",
+      listenBtn: "إدخال صوتي",
+      pivotBtn: "اشرح بطريقة أخرى",
+      welcome: "أهلاً بك يا شريك المعرفة! أنا مكرس بالكامل لتقدمك. لا يوجد رسوب هنا أبداً—إذا بدا أي شيء غامضاً، سأبتكر تشبيهاً أو نموذجاً ثلاثي الأبعاد جديداً حتى يتضح تماماً!",
+      designPlaceholder: "اكتب أي موضوع لتصميم دورة تفاعلية ثلاثية الأبعاد فوراً...",
+      designBtn: "صمّم دورة مخصصة"
+    },
+    "fr-FR": {
+      appTitle: "OmniMentor : Académie Universelle Co-Persistante",
+      appSub: "Gratuit • Hors-Réseau & En Ligne • Pédagogie Sans Échec • Universel",
+      tabLearn: "Académie 3D Interactive",
+      tabAvatar: "Studio d'Avatar",
+      tabResearch: "Recherche & Subventions",
+      tabMaslow: "Sanctuaire & Revenus",
+      tabAccess: "Accessibilité & Partage",
+      speakBtn: "Écouter",
+      listenBtn: "Parler",
+      pivotBtn: "Expliquer Autrement",
+      welcome: "Bienvenue ! Je suis entièrement dévoué à votre progression. Ici, aucun échec n'existe : si une idée résiste, j'invente une nouvelle approche visuelle, 3D ou concrète jusqu'à la maîtrise.",
+      designPlaceholder: "Entrez N'IMPORTE QUEL sujet pour créer un cours 3D sur mesure...",
+      designBtn: "Créer le Cours"
+    },
+    "pt-BR": {
+      appTitle: "OmniMentor: Academia Universal Co-Persistente",
+      appSub: "Gratuito • Off-Grid e Online • Ensino Sem Reprovação • Acessível",
+      tabLearn: "Academia 3D Interativa",
+      tabAvatar: "Estúdio do Instrutor",
+      tabResearch: "Pesquisa e Bolsas",
+      tabMaslow: "Bem-Estar e Renda",
+      tabAccess: "Acessibilidade e Sincronia",
+      speakBtn: "Ouvir Aula",
+      listenBtn: "Comando de Voz",
+      pivotBtn: "Explicar de Outro Jeito",
+      welcome: "Bem-vindo! Estou 100% dedicado ao seu aprendizado. Aqui ninguém reprova: se algo parecer difícil, criarei uma nova analogia ou simulação 3D até fazer sentido!",
+      designPlaceholder: "Digite QUALQUER assunto para gerar um curso 3D interativo...",
+      designBtn: "Criar Curso"
+    },
+    "bn-BD": {
+      appTitle: "OmniMentor: সর্বজনীন সহ-স্থায়ী একাডেমি",
+      appSub: "বিনামূল্যে • অফ-গ্রিড ও অনলাইন • ব্যর্থতাহীন শিক্ষা • সবার জন্য উন্মুক্ত",
+      tabLearn: "3D ইন্টারঅ্যাক্টিভ একাডেমি",
+      tabAvatar: "শিক্ষক অবতার স্টুডিও",
+      tabResearch: "গবেষণা ও অনুদান",
+      tabMaslow: "জীবন ও আয় উদ্ভাবন",
+      tabAccess: "প্রবেশগম্যতা ও শেয়ার",
+      speakBtn: "পাঠ শুনুন",
+      listenBtn: "কণ্ঠস্বর ইনপুট",
+      pivotBtn: "অন্যভাবে বোঝান",
+      welcome: "স্বাগতম! এখানে কেউ কখনো ফেল করে না—কোনো বিষয় কঠিন মনে হলে আমি নতুন গল্প বা 3D মডেলের মাধ্যমে সহজ করে বুঝিয়ে দেব!",
+      designPlaceholder: "যেকোনো বিষয়ের নাম লিখুন 3D কোর্স তৈরির জন্য...",
+      designBtn: "কোর্স তৈরি করুন"
+    },
+    "ru-RU": {
+      appTitle: "OmniMentor: Универсальная Со-Персистентная Академия",
+      appSub: "Бесплатно • Офлайн и Онлайн • Обучение без неудач • Для всех ОС",
+      tabLearn: "3D Академия",
+      tabAvatar: "Студия Аватара",
+      tabResearch: "Наука и Гранты",
+      tabMaslow: "Поддержка и Доход",
+      tabAccess: "Доступность и Обмен",
+      speakBtn: "Озвучить",
+      listenBtn: "Голосовой ввод",
+      pivotBtn: "Объяснить иначе",
+      welcome: "Добро пожаловать! Здесь невозможно провалиться: если тема кажется сложной, я подберу новую 3D-модель, метафору или практику, пока всё не станет кристально ясным.",
+      designPlaceholder: "Введите ЛЮБОЙ предмет для создания интерактивного 3D-курса...",
+      designBtn: "Создать курс"
+    },
+    "ja-JP": {
+      appTitle: "OmniMentor：共持続型ユニバーサル・アカデミー",
+      appSub: "完全無料 • オフグリッド対応 • 落ちこぼれゼロ教育 • 全OS・バリアフリー",
+      tabLearn: "3D対話アカデミー",
+      tabAvatar: "講師アバター設計",
+      tabResearch: "研究・論文・助成金",
+      tabMaslow: "生活基盤＆収入創出",
+      tabAccess: "アクセシビリティ＆共有",
+      speakBtn: "音声で聴く",
+      listenBtn: "音声入力",
+      pivotBtn: "別の方法で説明",
+      welcome: "ようこそ！ここでは誰も落第しません。わかりにくい点があれば、3Dモデルや身近な例えに切り替えながら、納得できるまで何度でも寄り添います。",
+      designPlaceholder: "学びたいテーマを何でも入力してください（3Dコースを自動設計します）...",
+      designBtn: "コースを自動設計"
+    },
+    "de-DE": {
+      appTitle: "OmniMentor: Ko-Persistente Universal-Akademie",
+      appSub: "Kostenlos • Off-Grid & Online • Lernen ohne Durchfallen • Barrierefrei",
+      tabLearn: "Interaktive 3D-Akademie",
+      tabAvatar: "Avatar-Studio",
+      tabResearch: "Forschung & Fördermittel",
+      tabMaslow: "Lebensbalance & Einkommen",
+      tabAccess: "Barrierefreiheit & Sync",
+      speakBtn: "Vorlesen",
+      listenBtn: "Spracheingabe",
+      pivotBtn: "Anders erklären",
+      welcome: "Willkommen! Hier fällt niemand durch: Wenn etwas unklar ist, wechseln wir sofort Perspektive, 3D-Modell oder Alltagsbeispiel, bis der Funke überspringt.",
+      designPlaceholder: "Beliebiges Thema eingeben, um einen interaktiven 3D-Kurs zu erstellen...",
+      designBtn: "Kurs entwerfen"
+    },
+    "ko-KR": {
+      appTitle: "OmniMentor: 공존형 유니버설 아카데미",
+      appSub: "무료 교육 • 오프그리드 및 온라인 • 실패 없는 맞춤형 학습 • 모든 환경 지원",
+      tabLearn: "3D 인터랙티브 학습관",
+      tabAvatar: "맞춤형 멘토 스튜디오",
+      tabResearch: "연구 및 논문·과제 랩",
+      tabMaslow: "삶의 균형 & 수익 창출",
+      tabAccess: "접근성 및 공유",
+      speakBtn: "음성 듣기",
+      listenBtn: "음성 입력",
+      pivotBtn: "다른 방식으로 설명",
+      welcome: "환영합니다! 이곳에는 낙제가 없습니다. 이해하기 어려운 부분이 있다면 완전히 새로운 비유와 3D 시뮬레이션으로 끝까지 함께하겠습니다.",
+      designPlaceholder: "배우고 싶은 모든 주제를 입력하세요 (맞춤형 3D 강의 자동 설계)...",
+      designBtn: "맞춤 강의 설계"
+    },
+    "sw-KE": {
+      appTitle: "OmniMentor: Chuo Kikuu cha Ushirikiano Endelevu",
+      appSub: "Bila Malipo • Bila Mtandao au Mtandaoni • Hakuna Kufeli • Kwa Wote",
+      tabLearn: "Darasa la 3D",
+      tabAvatar: "Muundo wa Mwalimu",
+      tabResearch: "Utafiti na Ruzuku",
+      tabMaslow: "Ustawi na Kipato",
+      tabAccess: "Ufikivu na Ushiriki",
+      speakBtn: "Sikiliza Somo",
+      listenBtn: "Uliza kwa Sauti",
+      pivotBtn: "Eleza kwa Njia Nyingine",
+      welcome: "Karibu sana! Hapa hakuna mwanafunzi anayefeli—kama jambo halieleweki, nitabadilisha mfano, hadithi au picha ya 3D mpaka uelewe kikamilifu!",
+      designPlaceholder: "Andika somo LOLOTE ili kuunda kozi ya 3D papo hapo...",
+      designBtn: "Unda Kozi"
+    },
+    "vi-VN": {
+      appTitle: "OmniMentor: Học Viện Toàn Năng Đồng Hiện",
+      appSub: "Miễn Phí • Ngoại Tuyến & Trực Tuyến • Không Bao Giờ Đánh Trượt • Đa Nền Tảng",
+      tabLearn: "Học Viện 3D Tương Tác",
+      tabAvatar: "Thiết Kế Giảng Viên",
+      tabResearch: "Nghiên Cứu & Học Bổng",
+      tabMaslow: "An Sinh & Tạo Thu Nhập",
+      tabAccess: "Trợ Năng & Chia Sẻ",
+      speakBtn: "Đọc Bài Học",
+      listenBtn: "Nhập Giọng Nói",
+      pivotBtn: "Giải Thích Cách Khác",
+      welcome: "Chào mừng bạn! Ở đây không có sự thất bại—nếu điều gì chưa rõ, tôi sẽ tìm ví dụ mới, mô hình 3D hoặc thực hành trực quan cho đến khi bạn thật sự làm chủ kiến thức.",
+      designPlaceholder: "Nhập BẤT KỲ chủ đề nào để tự động thiết kế khóa học 3D...",
+      designBtn: "Thiết Kế Khóa Học"
+    }
+  };
+
+  function getStrings(code) {
+    return STRINGS[code] || STRINGS["en-US"];
+  }
+
+  function isRTL(code) {
+    const found = LANGUAGES.find((l) => l.code === code);
+    return found ? found.rtl : false;
+  }
+
+  global.OmniI18n = {
+    LANGUAGES,
+    getStrings,
+    isRTL
+  };
+})(window);
+
+</script>
+  <script>
+/* ==========================================================================
+   OmniMentor 3D Interactive Simulation Engine & Custom 3D Avatar Renderer
+   Zero external dependencies — runs 100% Off-Grid at 60 FPS
+   ========================================================================== */
+
+(function (global) {
+  "use strict";
+
+  /* -------------------- Web Audio Spatial Sonifier -------------------- */
+  class SpatialSonifier {
+    constructor() {
+      this.ctx = null;
+      this.enabled = false;
+    }
+
+    ensureContext() {
+      if (!this.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) this.ctx = new AudioCtx();
+      }
+      if (this.ctx && this.ctx.state === "suspended") {
+        this.ctx.resume().catch(() => {});
+      }
+    }
+
+    playNodeTone(normX, normY, normZ, kind) {
+      if (!this.enabled) return;
+      this.ensureContext();
+      if (!this.ctx) return;
+
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      const panner = this.ctx.createStereoPanner ? this.ctx.createStereoPanner() : null;
+
+      // Map Y (-1..1) to musical pentatonic/harmonic frequencies (220Hz - 784Hz)
+      const scale = [220, 261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25, 783.99];
+      const idx = Math.max(0, Math.min(scale.length - 1, Math.floor((1 - normY) * 0.5 * scale.length)));
+      osc.type = kind === "shield" ? "triangle" : kind === "agent" ? "sine" : "sine";
+      osc.frequency.setValueAtTime(scale[idx], now);
+
+      const depthVol = Math.max(0.04, Math.min(0.22, 0.14 - normZ * 0.05));
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(depthVol, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.28);
+
+      if (panner) {
+        panner.pan.setValueAtTime(Math.max(-1, Math.min(1, normX)), now);
+        osc.connect(gain);
+        gain.connect(panner);
+        panner.connect(this.ctx.destination);
+      } else {
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+      }
+
+      osc.start(now);
+      osc.stop(now + 0.3);
+    }
+
+    playBreathTone(freq, durationSec) {
+      this.ensureContext();
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.08, now + 0.25);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + durationSec);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + durationSec + 0.05);
+    }
+  }
+
+  /* -------------------- 3D Math Helpers -------------------- */
+  function rotate3D(pt, yaw, pitch) {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const x1 = pt.x * cy - pt.z * sy;
+    const z1 = pt.x * sy + pt.z * cy;
+    const y2 = pt.y * cp - z1 * sp;
+    const z2 = pt.y * sp + z1 * cp;
+    return { x: x1, y: y2, z: z2 };
+  }
+
+  /* -------------------- Interactive 3D Scene Engine -------------------- */
+  class Sim3DEngine {
+    constructor(canvas, sonifier, onSelectNode) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext("2d");
+      this.sonifier = sonifier;
+      this.onSelectNode = onSelectNode || function () {};
+
+      this.sceneType = "robotics";
+      this.customTopic = "";
+      this.customLabels = [];
+
+      // Camera & manipulation parameters
+      this.yaw = 0.55;
+      this.pitch = 0.36;
+      this.zoom = 1.05;
+      this.panX = 0;
+      this.panY = 0;
+      this.explode = 0;
+      this.autoRotate = true;
+
+      // Interactive simulation knobs (0..100)
+      this.paramA = 62; // e.g., Joint/Target angle, Attention Temp, Autonomy Balance, Threat Load
+      this.paramB = 55; // e.g., World-Model Horizon, Reasoning Depth, Fairness Weight, Shield Gain
+
+      this.time = 0;
+      this.dragging = false;
+      this.lastX = 0;
+      this.lastY = 0;
+      this.pinchDist = 0;
+
+      this.projectedNodes = [];
+      this.hoveredNode = null;
+      this.selectedNode = null;
+
+      this.bindEvents();
+      this.resize();
+      window.addEventListener("resize", () => this.resize());
+      this.loop = this.loop.bind(this);
+      requestAnimationFrame(this.loop);
+    }
+
+    resize() {
+      if (!this.canvas) return;
+      const rect = this.canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(300, rect.width || 640);
+      const h = Math.max(260, rect.height || 390);
+      this.canvas.width = w * dpr;
+      this.canvas.height = h * dpr;
+      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      this.width = w;
+      this.height = h;
+    }
+
+    setScene(sceneType, customTopic, customLabels) {
+      this.sceneType = sceneType || "robotics";
+      if (customTopic !== undefined) this.customTopic = customTopic;
+      if (Array.isArray(customLabels)) this.customLabels = customLabels;
+      this.selectedNode = null;
+    }
+
+    resetCamera() {
+      this.yaw = 0.55;
+      this.pitch = 0.36;
+      this.zoom = 1.05;
+      this.panX = 0;
+      this.panY = 0;
+      this.explode = 0;
+    }
+
+    bindEvents() {
+      const c = this.canvas;
+      c.addEventListener("mousedown", (e) => {
+        this.dragging = true;
+        this.moved = false;
+        this.lastX = e.clientX;
+        this.lastY = e.clientY;
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (this.dragging) {
+          const dx = e.clientX - this.lastX;
+          const dy = e.clientY - this.lastY;
+          if (Math.abs(dx) + Math.abs(dy) > 3) this.moved = true;
+          if (e.shiftKey) {
+            this.panX += dx;
+            this.panY += dy;
+          } else {
+            this.yaw += dx * 0.0085;
+            this.pitch = Math.max(-1.35, Math.min(1.35, this.pitch + dy * 0.0085));
+          }
+          this.lastX = e.clientX;
+          this.lastY = e.clientY;
+        } else {
+          this.handleHover(e.clientX, e.clientY);
+        }
+      });
+
+      window.addEventListener("mouseup", (e) => {
+        if (this.dragging && !this.moved) {
+          this.handleClick(e.clientX, e.clientY);
+        }
+        this.dragging = false;
+      });
+
+      c.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const factor = e.deltaY > 0 ? 0.91 : 1.09;
+        this.zoom = Math.max(0.45, Math.min(3.0, this.zoom * factor));
+      }, { passive: false });
+
+      // Touch Orbit & Pinch Zoom
+      c.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 1) {
+          this.dragging = true;
+          this.moved = false;
+          this.lastX = e.touches[0].clientX;
+          this.lastY = e.touches[0].clientY;
+        } else if (e.touches.length === 2) {
+          this.dragging = false;
+          this.pinchDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+        }
+      }, { passive: true });
+
+      c.addEventListener("touchmove", (e) => {
+        if (e.touches.length === 1 && this.dragging) {
+          const dx = e.touches[0].clientX - this.lastX;
+          const dy = e.touches[0].clientY - this.lastY;
+          if (Math.abs(dx) + Math.abs(dy) > 4) this.moved = true;
+          this.yaw += dx * 0.009;
+          this.pitch = Math.max(-1.35, Math.min(1.35, this.pitch + dy * 0.009));
+          this.lastX = e.touches[0].clientX;
+          this.lastY = e.touches[0].clientY;
+        } else if (e.touches.length === 2 && this.pinchDist > 0) {
+          const dist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          this.zoom = Math.max(0.45, Math.min(3.0, this.zoom * (dist / this.pinchDist)));
+          this.pinchDist = dist;
+        }
+      }, { passive: true });
+
+      c.addEventListener("touchend", () => {
+        this.dragging = false;
+        this.pinchDist = 0;
+      });
+
+      // Keyboard control when canvas focused
+      c.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") { this.yaw -= 0.12; e.preventDefault(); }
+        else if (e.key === "ArrowRight") { this.yaw += 0.12; e.preventDefault(); }
+        else if (e.key === "ArrowUp") { this.pitch = Math.max(-1.35, this.pitch - 0.1); e.preventDefault(); }
+        else if (e.key === "ArrowDown") { this.pitch = Math.min(1.35, this.pitch + 0.1); e.preventDefault(); }
+        else if (e.key === "+" || e.key === "=") { this.zoom = Math.min(3.0, this.zoom * 1.12); e.preventDefault(); }
+        else if (e.key === "-") { this.zoom = Math.max(0.45, this.zoom * 0.89); e.preventDefault(); }
+        else if (e.key === "0") { this.resetCamera(); e.preventDefault(); }
+        else if (e.key === "Enter" || e.key === " ") {
+          // Cycle selection through nodes for keyboard/switch users!
+          if (this.projectedNodes.length > 0) {
+            const idx = this.selectedNode
+              ? (this.projectedNodes.findIndex((n) => n.id === this.selectedNode.id) + 1) % this.projectedNodes.length
+              : 0;
+            this.selectNodeObj(this.projectedNodes[idx]);
+          }
+          e.preventDefault();
+        }
+      });
+    }
+
+    findNodeAt(clientX, clientY) {
+      const rect = this.canvas.getBoundingClientRect();
+      const mx = clientX - rect.left;
+      const my = clientY - rect.top;
+      if (mx < 0 || my < 0 || mx > rect.width || my > rect.height) return null;
+
+      // Check front-most first
+      for (let i = this.projectedNodes.length - 1; i >= 0; i--) {
+        const n = this.projectedNodes[i];
+        const dist = Math.hypot(mx - n.sx, my - n.sy);
+        if (dist <= Math.max(12, n.sr + 5)) return n;
+      }
+      return null;
+    }
+
+    handleHover(clientX, clientY) {
+      const hit = this.findNodeAt(clientX, clientY);
+      if (hit && (!this.hoveredNode || this.hoveredNode.id !== hit.id)) {
+        this.hoveredNode = hit;
+        this.sonifier.playNodeTone(
+          (hit.sx / this.width) * 2 - 1,
+          (hit.sy / this.height) * 2 - 1,
+          hit.rz / 240,
+          hit.kind
+        );
+      } else if (!hit) {
+        this.hoveredNode = null;
+      }
+    }
+
+    handleClick(clientX, clientY) {
+      const hit = this.findNodeAt(clientX, clientY);
+      if (hit) this.selectNodeObj(hit);
+    }
+
+    selectNodeObj(node) {
+      this.selectedNode = node;
+      this.sonifier.playNodeTone(
+        (node.sx / this.width) * 2 - 1,
+        (node.sy / this.height) * 2 - 1,
+        node.rz / 240,
+        node.kind
+      );
+      this.onSelectNode(node);
+    }
+
+    project(pt) {
+      const ex = 1 + this.explode * 0.85;
+      const scaled = { x: pt.x * ex, y: pt.y * ex, z: pt.z * ex };
+      const r = rotate3D(scaled, this.yaw, this.pitch);
+      const fov = 440 * this.zoom;
+      const viewerDist = 420;
+      const denom = Math.max(60, viewerDist + r.z);
+      const scale = fov / denom;
+      return {
+        sx: this.width * 0.5 + this.panX + r.x * scale,
+        sy: this.height * 0.54 + this.panY + r.y * scale,
+        scale,
+        rz: r.z
+      };
+    }
+
+    buildSceneGeometry() {
+      const nodes = [];
+      const links = [];
+      const t = this.time;
+      const a = this.paramA / 100;
+      const b = this.paramB / 100;
+
+      if (this.sceneType === "robotics") {
+        // 4-DOF Articulated Robot Arm + World Model Predictive Rollout + LiDAR Voxels
+        const base = { x: 0, y: 85, z: 0 };
+        const rotBase = (a - 0.5) * Math.PI * 1.6;
+        const shoulderAng = -0.95 - b * 0.45 + Math.sin(t * 1.4) * 0.12;
+        const elbowAng = 0.75 + b * 0.55 + Math.cos(t * 1.4) * 0.14;
+
+        const L1 = 82, L2 = 74, L3 = 44;
+        const j1 = { x: 0, y: 45, z: 0 };
+        const r1 = Math.cos(shoulderAng) * L1;
+        const j2 = {
+          x: Math.cos(rotBase) * r1,
+          y: j1.y + Math.sin(shoulderAng) * L1,
+          z: Math.sin(rotBase) * r1
+        };
+        const r2 = r1 + Math.cos(shoulderAng + elbowAng) * L2;
+        const j3 = {
+          x: Math.cos(rotBase) * r2,
+          y: j2.y + Math.sin(shoulderAng + elbowAng) * L2,
+          z: Math.sin(rotBase) * r2
+        };
+        const r3 = r2 + Math.cos(shoulderAng + elbowAng + 0.4) * L3;
+        const ee = {
+          x: Math.cos(rotBase) * r3,
+          y: j3.y + Math.sin(shoulderAng + elbowAng + 0.4) * L3,
+          z: Math.sin(rotBase) * r3
+        };
+
+        const target = {
+          x: Math.cos(rotBase + 0.28) * 135,
+          y: -25 + (0.5 - b) * 70,
+          z: Math.sin(rotBase + 0.28) * 135
+        };
+
+        nodes.push(
+          { id: "rb-base", x: base.x, y: base.y, z: base.z, r: 17, color: "#4fd1c5", label: "Actuator Base (Torque Sensor)", detail: "Grounds kinematic chain & measures reaction torque.", kind: "joint" },
+          { id: "rb-j1", x: j1.x, y: j1.y, z: j1.z, r: 13, color: "#38bdf8", label: "Shoulder Yaw/Pitch Joint", detail: "Primary 2-axis rotary servo controlled by inverse kinematics.", kind: "joint" },
+          { id: "rb-j2", x: j2.x, y: j2.y, z: j2.z, r: 12, color: "#818cf8", label: "Elbow Articulation", detail: "Computes Jacobian transpose velocity toward manipulation goal.", kind: "joint" },
+          { id: "rb-j3", x: j3.x, y: j3.y, z: j3.z, r: 10, color: "#a78bfa", label: "6-Axis Wrist & Tactile Array", detail: "Fuses proprioception with visual world-model feedback.", kind: "joint" },
+          { id: "rb-ee", x: ee.x, y: ee.y, z: ee.z, r: 11, color: "#f6ad55", label: "Dexterous End-Effector", detail: "Current gripper pose executing action policy pi(a|s).", kind: "agent" },
+          { id: "rb-goal", x: target.x, y: target.y, z: target.z, r: 14, color: "#48bb78", label: "Manipulation Goal Object", detail: "3D target state conditioned in latent world space.", kind: "goal" }
+        );
+
+        links.push(
+          { from: base, to: j1, color: "#4fd1c5", width: 7 },
+          { from: j1, to: j2, color: "#38bdf8", width: 6 },
+          { from: j2, to: j3, color: "#818cf8", width: 5 },
+          { from: j3, to: ee, color: "#a78bfa", width: 4 }
+        );
+
+        // World Model Latent Rollout Trajectory (imagined future states)
+        const steps = Math.max(3, Math.round(3 + b * 7));
+        let prev = ee;
+        for (let s = 1; s <= steps; s++) {
+          const u = s / steps;
+          const arcPt = {
+            x: ee.x + (target.x - ee.x) * u,
+            y: ee.y + (target.y - ee.y) * u - Math.sin(u * Math.PI) * 32,
+            z: ee.z + (target.z - ee.z) * u
+          };
+          nodes.push({
+            id: "wm-" + s,
+            x: arcPt.x,
+            y: arcPt.y,
+            z: arcPt.z,
+            r: 5,
+            color: "#ffd166",
+            label: "World-Model Step t+" + s,
+            detail: "Latent state rollout s_(t+" + s + ") = f_theta(s, a) predicting collision-free path.",
+            kind: "rollout"
+          });
+          links.push({ from: prev, to: arcPt, color: "rgba(255, 209, 102, 0.75)", width: 2, pulse: true });
+          prev = arcPt;
+        }
+
+        // Voxel Perception Pillars
+        for (let i = 0; i < 6; i++) {
+          const ang = (i / 6) * Math.PI * 2 + 0.4;
+          const vx = Math.cos(ang) * 145;
+          const vz = Math.sin(ang) * 145;
+          nodes.push({
+            id: "vox-" + i,
+            x: vx,
+            y: 78 - (i % 3) * 16,
+            z: vz,
+            r: 7,
+            color: "rgba(96, 165, 250, 0.65)",
+            label: "3D Occupancy Voxel #" + (i + 1),
+            detail: "Depth/LiDAR occupancy cell encoding physical safety margin.",
+            kind: "voxel"
+          });
+        }
+      } else if (this.sceneType === "genai") {
+        // Multimodal Transformer Attention & Multi-Agent Constellation
+        const tokenNames = ["[Vision]", "Context", "Reason", "Verify", "Synthesize", "[Action]"];
+        const layerZ = [-85, 0, 85];
+        const layerNames = ["Multimodal Encoder", "Cross-Attention Reasoning", "Consensus Output"];
+        const layerNodes = [[], [], []];
+
+        for (let l = 0; l < 3; l++) {
+          for (let k = 0; k < 6; k++) {
+            const angle = (k / 6) * Math.PI * 2 + l * 0.25;
+            const rad = 76 + l * 10;
+            const pt = {
+              id: `tf-${l}-${k}`,
+              x: Math.cos(angle) * rad,
+              y: (l - 1) * 72 + Math.sin(t * 2 + k) * 4,
+              z: Math.sin(angle) * rad,
+              r: l === 1 ? 10 : 8,
+              color: l === 0 ? "#38bdf8" : l === 1 ? "#a78bfa" : "#4fd1c5",
+              label: `${layerNames[l]}: ${tokenNames[k]}`,
+              detail: ` Embedding vector d_k routed with attention temperature ${(0.2 + a * 1.4).toFixed(2)}.`,
+              kind: "token"
+            };
+            nodes.push(pt);
+            layerNodes[l].push(pt);
+          }
+        }
+
+        // Attention arcs controlled by Param A & B
+        for (let k = 0; k < 6; k++) {
+          links.push({ from: layerNodes[0][k], to: layerNodes[1][k], color: "rgba(56, 189, 248, 0.55)", width: 2, pulse: true });
+          links.push({ from: layerNodes[1][k], to: layerNodes[2][k], color: "rgba(79, 209, 197, 0.6)", width: 2, pulse: true });
+          const cross = (k + Math.max(1, Math.round(a * 4))) % 6;
+          links.push({ from: layerNodes[0][k], to: layerNodes[1][cross], color: "rgba(167, 139, 250, 0.45)", width: 1.8 });
+        }
+
+        // Orbiting Multi-Agent Specialists
+        const agents = [
+          { name: "Planner Agent", col: "#f6ad55", desc: "Decomposes open-ended goals into verifiable sub-tasks." },
+          { name: "Retriever / Tool Agent", col: "#48bb78", desc: "Queries live literature, calculators, and grounded evidence." },
+          { name: "Formal Verifier Agent", col: "#fc8181", desc: "Checks logical consistency and safety invariants before output." },
+          { name: "Pedagogical Empathy Agent", col: "#ffd166", desc: "Adapts tone, modality, and scaffolding to the human learner." }
+        ];
+        agents.forEach((ag, idx) => {
+          const ang = t * (0.45 + b * 0.5) + (idx / 4) * Math.PI * 2;
+          const agNode = {
+            id: "ag-" + idx,
+            x: Math.cos(ang) * 152,
+            y: Math.sin(ang * 2) * 28,
+            z: Math.sin(ang) * 152,
+            r: 13,
+            color: ag.col,
+            label: ag.name,
+            detail: ag.desc,
+            kind: "agent"
+          };
+          nodes.push(agNode);
+          links.push({ from: agNode, to: layerNodes[1][idx % 6], color: ag.col, width: 2.2, pulse: true });
+        });
+      } else if (this.sceneType === "humancentered") {
+        // 3D Pareto Fairness, Shared Autonomy & Alignment Surface
+        const gridN = 5;
+        const gridPts = [];
+        for (let gx = 0; gx < gridN; gx++) {
+          gridPts[gx] = [];
+          for (let gz = 0; gz < gridN; gz++) {
+            const u = (gx / (gridN - 1)) * 2 - 1;
+            const v = (gz / (gridN - 1)) * 2 - 1;
+            // Pareto dome shaped by Fairness (b) and Human Agency (a)
+            const height = -58 + (u * u + v * v) * 46 - (b * 24 * Math.cos(u * 1.5) * Math.cos(v * 1.5));
+            const pt = {
+              id: `hc-${gx}-${gz}`,
+              x: u * 115,
+              y: height,
+              z: v * 115,
+              r: (gx === 2 && gz === 2) ? 13 : 7,
+              color: (gx === 2 && gz === 2) ? "#48bb78" : "#4fd1c5",
+              label: (gx === 2 && gz === 2)
+                ? "Co-Persistent Human-AI Equilibrium"
+                : `Demographic Cohort (${gx + 1},${gz + 1})`,
+              detail: `Calibration parity ${(88 + b * 11).toFixed(1)}% | Human agency weight ${(a * 100).toFixed(0)}%.`,
+              kind: "manifold"
+            };
+            gridPts[gx][gz] = pt;
+            nodes.push(pt);
+          }
+        }
+        for (let gx = 0; gx < gridN; gx++) {
+          for (let gz = 0; gz < gridN; gz++) {
+            if (gx + 1 < gridN) links.push({ from: gridPts[gx][gz], to: gridPts[gx + 1][gz], color: "rgba(79, 209, 197, 0.5)", width: 2 });
+            if (gz + 1 < gridN) links.push({ from: gridPts[gx][gz], to: gridPts[gx][gz + 1], color: "rgba(167, 139, 250, 0.5)", width: 2 });
+          }
+        }
+        const humanBeacon = {
+          id: "hc-human",
+          x: (a - 0.5) * 140,
+          y: -115,
+          z: 0,
+          r: 15,
+          color: "#ffd166",
+          label: "Human Values & Cultural Sovereignty Anchor",
+          detail: "Steers model objective toward inclusive Land-Grant & community benefit.",
+          kind: "goal"
+        };
+        nodes.push(humanBeacon);
+        links.push({ from: humanBeacon, to: gridPts[2][2], color: "#ffd166", width: 3, pulse: true });
+      } else if (this.sceneType === "aisystems") {
+        // AI Systems, Formal Safety Barrier & WSU-PNNL Cyber-Grid Defense
+        const core = {
+          id: "sys-core",
+          x: 0, y: 0, z: 0, r: 18,
+          color: "#4fd1c5",
+          label: "Verified Neural-Grid Control Core",
+          detail: "Quantized edge-ready inference engine protected by formal Lyapunov safety bounds.",
+          kind: "shield"
+        };
+        nodes.push(core);
+
+        const substations = [
+          "CySER Zero-Trust Gateway",
+          "PNNL Microgrid Inverter",
+          "HPC Tensor Cluster",
+          "EDA Neuromorphic Accelerator",
+          "Off-Grid Solar Edge Node",
+          "Hospital Critical Substation"
+        ];
+        const subNodes = [];
+        substations.forEach((name, i) => {
+          const ang = (i / 6) * Math.PI * 2 + t * 0.2;
+          const sn = {
+            id: "sub-" + i,
+            x: Math.cos(ang) * 92,
+            y: (i % 2 === 0 ? -24 : 24),
+            z: Math.sin(ang) * 92,
+            r: 10,
+            color: "#38bdf8",
+            label: name,
+            detail: `Shield gain ${(b * 100).toFixed(0)}% | Telemetry latency ${(1.2 + (1 - b) * 4).toFixed(1)} ms.`,
+            kind: "shield"
+          };
+          subNodes.push(sn);
+          nodes.push(sn);
+          links.push({ from: core, to: sn, color: "rgba(56, 189, 248, 0.7)", width: 2.5, pulse: true });
+          if (i > 0) links.push({ from: subNodes[i - 1], to: sn, color: "rgba(72, 187, 120, 0.45)", width: 1.6 });
+        });
+        links.push({ from: subNodes[5], to: subNodes[0], color: "rgba(72, 187, 120, 0.45)", width: 1.6 });
+
+        // Simulated Adversarial / Red-Team Perturbation Vectors deflected at shield radius
+        const threats = Math.max(2, Math.round(2 + a * 5));
+        for (let k = 0; k < threats; k++) {
+          const ang = -t * 0.65 + (k / threats) * Math.PI * 2;
+          const dist = 132 + Math.sin(t * 3 + k) * 14;
+          const th = {
+            id: "threat-" + k,
+            x: Math.cos(ang) * dist,
+            y: Math.cos(ang * 2) * 55,
+            z: Math.sin(ang) * dist,
+            r: 8,
+            color: b > 0.4 ? "#f6ad55" : "#fc8181",
+            label: "Adversarial Perturbation Vector #" + (k + 1),
+            detail: b > 0.4
+              ? "Contained & sanitized by input spectral norm filter."
+              : "Warning: Increase Safety Shield Gain (Slider B) to harden boundary!",
+            kind: "threat"
+          };
+          nodes.push(th);
+          links.push({ from: th, to: subNodes[k % 6], color: "rgba(252, 129, 129, 0.45)", width: 1.5 });
+        }
+      } else if (this.sceneType === "research") {
+        // Graduate Research, AgAID & Scientific Discovery Graph
+        const center = {
+          id: "res-thesis",
+          x: 0, y: -10, z: 0, r: 17,
+          color: "#a78bfa",
+          label: "Core Research Hypothesis & Contribution",
+          detail: "Testable causal claim bridging theoretical bounds with real-world empirical validation.",
+          kind: "goal"
+        };
+        nodes.push(center);
+        const pillars = [
+          { name: "Literature & Prior Art Baseline", col: "#38bdf8", y: -75 },
+          { name: "Ablation Matrix & Counterfactuals", col: "#4fd1c5", y: -35 },
+          { name: "AgAID / PNNL Field Benchmark", col: "#48bb78", y: 25 },
+          { name: "Statistical Reproducibility Pack", col: "#f6ad55", y: 65 },
+          { name: "Open-Access Land-Grant Impact", col: "#ffd166", y: 5 }
+        ];
+        pillars.forEach((p, idx) => {
+          const ang = (idx / pillars.length) * Math.PI * 2 + a * 2;
+          const rad = 95 + b * 35;
+          const nd = {
+            id: "res-" + idx,
+            x: Math.cos(ang) * rad,
+            y: p.y,
+            z: Math.sin(ang) * rad,
+            r: 12,
+            color: p.col,
+            label: p.name,
+            detail: "Click to integrate into your research paper or NSF/USDA grant blueprint.",
+            kind: "agent"
+          };
+          nodes.push(nd);
+          links.push({ from: center, to: nd, color: p.col, width: 2.5, pulse: true });
+        });
+      } else {
+        // Universal Self-Designing 3D Concept Sculptor for ANY Custom Subject!
+        const topic = (this.customTopic || "Universal Knowledge").toLowerCase();
+        const labels = this.customLabels && this.customLabels.length >= 5
+          ? this.customLabels
+          : ["First Principles", "Core Mechanism", "Spatial Structure", "Applied Craft", "Mastery Synthesis", "Real-World Impact"];
+
+        if (/chem|atom|molecul|quantum|physic|fusion|energ/.test(topic)) {
+          // 3D Atomic / Molecular Orbital Sculpture
+          const nucleus = {
+            id: "uni-nuc", x: 0, y: 0, z: 0, r: 18, color: "#f6ad55",
+            label: `${this.customTopic}: Core Principle / Nucleus`,
+            detail: "Central conserved core governing interactions across orbitals.", kind: "goal"
+          };
+          nodes.push(nucleus);
+          for (let orb = 0; orb < 3; orb++) {
+            const tilt = (orb * Math.PI) / 3;
+            for (let p = 0; p < 2; p++) {
+              const ang = t * (1.2 + a) + p * Math.PI + orb;
+              const rx = Math.cos(ang) * (95 + b * 35);
+              const rz = Math.sin(ang) * (95 + b * 35);
+              const el = {
+                id: `orb-${orb}-${p}`,
+                x: rx * Math.cos(tilt),
+                y: rx * Math.sin(tilt),
+                z: rz,
+                r: 10,
+                color: ["#4fd1c5", "#a78bfa", "#38bdf8"][orb],
+                label: labels[(orb * 2 + p) % labels.length],
+                detail: `Dynamic state node in ${this.customTopic} interactive model.`,
+                kind: "agent"
+              };
+              nodes.push(el);
+              links.push({ from: nucleus, to: el, color: "rgba(79, 209, 197, 0.45)", width: 1.8, pulse: true });
+            }
+          }
+        } else if (/bio|dna|gene|med|health|garden|agri|plant|ecolog/.test(topic)) {
+          // 3D Double Helix / Living Systems Lattice
+          let prev1 = null, prev2 = null;
+          for (let i = 0; i < 8; i++) {
+            const u = i / 7;
+            const ang = u * Math.PI * 2.4 + t * 0.6 + a * 2;
+            const y = (u - 0.5) * 185;
+            const rad = 62 + b * 28;
+            const s1 = {
+              id: "hx1-" + i, x: Math.cos(ang) * rad, y, z: Math.sin(ang) * rad, r: 9,
+              color: "#48bb78", label: `${labels[i % labels.length]} (Strand A${i + 1})`,
+              detail: `Living structural node for ${this.customTopic}.`, kind: "joint"
+            };
+            const s2 = {
+              id: "hx2-" + i, x: Math.cos(ang + Math.PI) * rad, y, z: Math.sin(ang + Math.PI) * rad, r: 9,
+              color: "#4fd1c5", label: `${labels[(i + 2) % labels.length]} (Strand B${i + 1})`,
+              detail: `Complementary coupled mechanism in ${this.customTopic}.`, kind: "joint"
+            };
+            nodes.push(s1, s2);
+            links.push({ from: s1, to: s2, color: "rgba(255, 209, 102, 0.65)", width: 2 });
+            if (prev1) {
+              links.push({ from: prev1, to: s1, color: "#48bb78", width: 2.5 });
+              links.push({ from: prev2, to: s2, color: "#4fd1c5", width: 2.5 });
+            }
+            prev1 = s1; prev2 = s2;
+          }
+        } else {
+          // Universal Geodesic Knowledge & Harmonic Concept Polyhedron
+          const hub = {
+            id: "uni-hub", x: 0, y: 0, z: 0, r: 17, color: "#4fd1c5",
+            label: `${this.customTopic || "Custom Subject"}: Mastery Core`,
+            detail: "Central mental model connecting every sub-skill without rote memorization.",
+            kind: "goal"
+          };
+          nodes.push(hub);
+          const count = labels.length;
+          const ring = [];
+          labels.forEach((lbl, i) => {
+            const phi = Math.acos(1 - (2 * (i + 0.5)) / count);
+            const theta = Math.PI * (1 + Math.sqrt(5)) * i + a * 2;
+            const rad = 102 + b * 32;
+            const nd = {
+              id: "uni-n-" + i,
+              x: rad * Math.sin(phi) * Math.cos(theta),
+              y: rad * Math.cos(phi),
+              z: rad * Math.sin(phi) * Math.sin(theta),
+              r: 11,
+              color: ["#38bdf8", "#a78bfa", "#f6ad55", "#48bb78", "#ffd166", "#fc8181"][i % 6],
+              label: lbl,
+              detail: `Interactive pillar ${i + 1} of ${this.customTopic || "your custom subject"}. Click to focus tutoring here.`,
+              kind: "agent"
+            };
+            ring.push(nd);
+            nodes.push(nd);
+            links.push({ from: hub, to: nd, color: "rgba(79, 209, 197, 0.55)", width: 2.2, pulse: true });
+            if (i > 0) links.push({ from: ring[i - 1], to: nd, color: "rgba(167, 139, 250, 0.38)", width: 1.5 });
+          });
+        }
+      }
+
+      return { nodes, links };
+    }
+
+    drawFloorGrid(ctx) {
+      const yFloor = 105;
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+      for (let g = -150; g <= 150; g += 50) {
+        const p1 = this.project({ x: g, y: yFloor, z: -150 });
+        const p2 = this.project({ x: g, y: yFloor, z: 150 });
+        ctx.beginPath();
+        ctx.moveTo(p1.sx, p1.sy);
+        ctx.lineTo(p2.sx, p2.sy);
+        ctx.stroke();
+
+        const p3 = this.project({ x: -150, y: yFloor, z: g });
+        const p4 = this.project({ x: 150, y: yFloor, z: g });
+        ctx.beginPath();
+        ctx.moveTo(p3.sx, p3.sy);
+        ctx.lineTo(p4.sx, p4.sy);
+        ctx.stroke();
+      }
+    }
+
+    loop() {
+      const reduced = document.body.classList.contains("reduced-motion");
+      if (!reduced) {
+        this.time += 0.016;
+        if (this.autoRotate && !this.dragging) {
+          this.yaw += 0.0045;
+        }
+      }
+
+      const ctx = this.ctx;
+      ctx.clearRect(0, 0, this.width, this.height);
+      this.drawFloorGrid(ctx);
+
+      const { nodes, links } = this.buildSceneGeometry();
+
+      // Draw 3D Links
+      links.forEach((lnk) => {
+        const p1 = this.project(lnk.from);
+        const p2 = this.project(lnk.to);
+        ctx.strokeStyle = lnk.color;
+        ctx.lineWidth = Math.max(1, (lnk.width || 2) * ((p1.scale + p2.scale) * 0.5));
+        ctx.beginPath();
+        ctx.moveTo(p1.sx, p1.sy);
+        ctx.lineTo(p2.sx, p2.sy);
+        ctx.stroke();
+
+        if (lnk.pulse && !reduced) {
+          const u = (this.time * 0.75) % 1;
+          const px = p1.sx + (p2.sx - p1.sx) * u;
+          const py = p1.sy + (p2.sy - p1.sy) * u;
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.arc(px, py, 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      // Project & depth-sort nodes (back to front)
+      const proj = nodes.map((n) => {
+        const p = this.project(n);
+        return Object.assign({}, n, {
+          sx: p.sx,
+          sy: p.sy,
+          sr: Math.max(4, n.r * p.scale),
+          rz: p.rz
+        });
+      });
+      proj.sort((a, b) => b.rz - a.rz);
+      this.projectedNodes = proj;
+
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+
+      // Draw shaded 3D spheres & labels
+      proj.forEach((n) => {
+        const isSelected = this.selectedNode && this.selectedNode.id === n.id;
+        const isHovered = this.hoveredNode && this.hoveredNode.id === n.id;
+
+        if (isSelected || isHovered) {
+          ctx.strokeStyle = "#ffd166";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(n.sx, n.sy, n.sr + 5, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        const grad = ctx.createRadialGradient(
+          n.sx - n.sr * 0.32,
+          n.sy - n.sr * 0.32,
+          n.sr * 0.12,
+          n.sx,
+          n.sy,
+          n.sr
+        );
+        grad.addColorStop(0, "#ffffff");
+        grad.addColorStop(0.35, n.color);
+        grad.addColorStop(1, "rgba(8, 14, 28, 0.92)");
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(n.sx, n.sy, n.sr, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (n.sr > 7.5 || isSelected || isHovered) {
+          ctx.font = (isSelected || isHovered ? "700 " : "600 ") + "11px system-ui, sans-serif";
+          const txt = n.label;
+          const tw = ctx.measureText(txt).width;
+          ctx.fillStyle = isLight ? "rgba(255,255,255,0.86)" : "rgba(11, 16, 32, 0.78)";
+          ctx.fillRect(n.sx - tw * 0.5 - 4, n.sy - n.sr - 19, tw + 8, 15);
+          ctx.fillStyle = isLight ? "#0f172a" : "#eef3ff";
+          ctx.fillText(txt, n.sx - tw * 0.5, n.sy - n.sr - 8);
+        }
+      });
+
+      requestAnimationFrame(this.loop);
+    }
+  }
+
+  /* -------------------- Custom 3D/Parametric Instructor Avatar Studio -------------------- */
+  class Avatar3DStudio {
+    constructor(canvas) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext("2d");
+      this.speaking = false;
+      this.time = 0;
+      this.yaw = 0;
+      this.pitch = 0;
+      this.dragging = false;
+      this.lastX = 0;
+      this.lastY = 0;
+
+      this.config = {
+        name: "Dr. Amina-7",
+        archetype: "human", // human | android | hologram | companion-bot
+        heritage: "afro-diasporic",
+        skinTone: "#6b3e26",
+        ageGroup: "educator", // child-peer | young-adult | educator | professor | wise-elder
+        hairStyle: "locs-braids", // afro | locs-braids | twin-braids | flowing | short-taper | top-bun | hijab | turban | cyber-crest | none
+        hairColor: "#1e1918",
+        eyeColor: "#3b2818",
+        outfit: "woven-traditional", // academic-regalia | lab-coat | woven-traditional | cozy-sweater | maker-apron | exo-suit | streetwear
+        outfitColor: "#2b6cb0",
+        accentColor: "#f6ad55",
+        eyewear: "scholar-frames", // none | round-glasses | scholar-frames | ar-visor
+        voiceRate: 1.0,
+        voicePitch: 1.0,
+        demeanor: "warm-socratic"
+      };
+
+      this.bindDrag();
+      this.resize();
+      window.addEventListener("resize", () => this.resize());
+      this.render = this.render.bind(this);
+      requestAnimationFrame(this.render);
+    }
+
+    resize() {
+      if (!this.canvas) return;
+      const rect = this.canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(240, rect.width || 280);
+      const h = Math.max(200, rect.height || 235);
+      this.canvas.width = w * dpr;
+      this.canvas.height = h * dpr;
+      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      this.width = w;
+      this.height = h;
+    }
+
+    bindDrag() {
+      const c = this.canvas;
+      c.addEventListener("mousedown", (e) => {
+        this.dragging = true;
+        this.lastX = e.clientX;
+        this.lastY = e.clientY;
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (!this.dragging) return;
+        this.yaw = Math.max(-0.55, Math.min(0.55, this.yaw + (e.clientX - this.lastX) * 0.01));
+        this.pitch = Math.max(-0.35, Math.min(0.35, this.pitch + (e.clientY - this.lastY) * 0.01));
+        this.lastX = e.clientX;
+        this.lastY = e.clientY;
+      });
+      window.addEventListener("mouseup", () => { this.dragging = false; });
+    }
+
+    setConfig(partial) {
+      Object.assign(this.config, partial);
+    }
+
+    render() {
+      const reduced = document.body.classList.contains("reduced-motion");
+      if (!reduced) this.time += 0.03;
+
+      const ctx = this.ctx;
+      const w = this.width, h = this.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const cfg = this.config;
+      const breath = reduced ? 0 : Math.sin(this.time * 1.4) * 2.5;
+      const turnX = this.yaw * 26 + (reduced ? 0 : Math.sin(this.time * 0.55) * 3);
+      const turnY = this.pitch * 16 + breath;
+
+      const cx = w * 0.5;
+      const cy = h * 0.45 + turnY;
+      const isChild = cfg.ageGroup === "child-peer";
+      const isElder = cfg.ageGroup === "wise-elder";
+      const headRx = isChild ? 40 : 42;
+      const headRy = isChild ? 42 : 49;
+
+      // Ambient Halo / Co-Persistence Ring
+      ctx.save();
+      ctx.strokeStyle = cfg.archetype === "hologram" ? "rgba(56, 189, 248, 0.55)" : "rgba(79, 209, 197, 0.28)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + 5, 76, 22, 0.12, 0, Math.PI * 2);
+      ctx.stroke();
+
+      if (cfg.archetype === "hologram") {
+        ctx.globalAlpha = 0.84;
+      }
+
+      // Back hair (if flowing / afro / locs)
+      const hairCol = isElder && cfg.hairColor === "#1e1918" ? "#cbd5e1" : cfg.hairColor;
+      ctx.fillStyle = hairCol;
+      if (cfg.hairStyle === "afro") {
+        ctx.beginPath();
+        ctx.arc(cx - turnX * 0.15, cy - 8, 62, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (cfg.hairStyle === "flowing") {
+        ctx.beginPath();
+        ctx.roundRect(cx - 50 - turnX * 0.1, cy - 32, 100, 108, 28);
+        ctx.fill();
+      } else if (cfg.hairStyle === "hijab") {
+        ctx.fillStyle = cfg.accentColor;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + 12, 56, 66, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Shoulders & Outfit
+      const torsoY = cy + 56;
+      ctx.fillStyle = cfg.outfitColor;
+      ctx.beginPath();
+      ctx.moveTo(cx - 78, h + 10);
+      ctx.quadraticCurveTo(cx - 72, torsoY, cx - 24, torsoY - 4);
+      ctx.lineTo(cx + 24, torsoY - 4);
+      ctx.quadraticCurveTo(cx + 72, torsoY, cx + 78, h + 10);
+      ctx.closePath();
+      ctx.fill();
+
+      // Outfit Cultural / Academic / Cyber Details
+      if (cfg.outfit === "woven-traditional") {
+        // Geometric woven stole honoring Afro-diasporic / Indigenous / Andean / Global textile artistry
+        ctx.fillStyle = cfg.accentColor;
+        ctx.fillRect(cx - 34, torsoY - 2, 14, h - torsoY + 10);
+        ctx.fillRect(cx + 20, torsoY - 2, 14, h - torsoY + 10);
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.5;
+        for (let y = torsoY + 6; y < h; y += 12) {
+          ctx.beginPath();
+          ctx.moveTo(cx - 34, y); ctx.lineTo(cx - 20, y + 6);
+          ctx.moveTo(cx + 20, y); ctx.lineTo(cx + 34, y + 6);
+          ctx.stroke();
+        }
+      } else if (cfg.outfit === "lab-coat" || cfg.outfit === "academic-regalia") {
+        ctx.fillStyle = cfg.outfit === "lab-coat" ? "#f1f5f9" : "#1e293b";
+        ctx.beginPath();
+        ctx.moveTo(cx - 28, torsoY - 4);
+        ctx.lineTo(cx, torsoY + 38);
+        ctx.lineTo(cx + 28, torsoY - 4);
+        ctx.strokeStyle = cfg.accentColor;
+        ctx.lineWidth = 4;
+        ctx.stroke();
+      } else if (cfg.outfit === "exo-suit" || cfg.archetype === "android" || cfg.archetype === "companion-bot") {
+        ctx.strokeStyle = "#4fd1c5";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cx, torsoY + 24, 12, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = "rgba(79, 209, 197, 0.45)";
+        ctx.fill();
+      }
+
+      // Neck
+      const baseTone = cfg.archetype === "android"
+        ? "#94a3b8"
+        : cfg.archetype === "hologram"
+        ? "#38bdf8"
+        : cfg.archetype === "companion-bot"
+        ? "#e2e8f0"
+        : cfg.skinTone;
+
+      ctx.fillStyle = baseTone;
+      ctx.fillRect(cx - 14, cy + 34, 28, 26);
+
+      // 3D Shaded Head
+      if (cfg.archetype === "companion-bot") {
+        const botGrad = ctx.createLinearGradient(cx - 46, cy - 40, cx + 46, cy + 40);
+        botGrad.addColorStop(0, "#f8fafc");
+        botGrad.addColorStop(1, "#94a3b8");
+        ctx.fillStyle = botGrad;
+        ctx.beginPath();
+        ctx.roundRect(cx - 46 + turnX * 0.2, cy - 38, 92, 74, 22);
+        ctx.fill();
+        // Friendly Visor Faceplate
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath();
+        ctx.roundRect(cx - 36 + turnX * 0.35, cy - 24, 72, 42, 12);
+        ctx.fill();
+        // Glowing LED Eyes
+        const blink = !reduced && (Math.sin(this.time * 0.9) > 0.985);
+        ctx.fillStyle = "#4fd1c5";
+        ctx.fillRect(cx - 22 + turnX * 0.45, cy - 10, 14, blink ? 2 : 10);
+        ctx.fillRect(cx + 8 + turnX * 0.45, cy - 10, 14, blink ? 2 : 10);
+        // LED Voice Equalizer Mouth
+        const openH = this.speaking ? 4 + Math.abs(Math.sin(this.time * 6)) * 10 : 3;
+        ctx.fillStyle = cfg.accentColor;
+        ctx.fillRect(cx - 14 + turnX * 0.45, cy + 8, 28, openH);
+      } else {
+        const headGrad = ctx.createRadialGradient(
+          cx - 14 + turnX * 0.3,
+          cy - 16,
+          8,
+          cx,
+          cy,
+          headRy * 1.15
+        );
+        headGrad.addColorStop(0, baseTone);
+        headGrad.addColorStop(0.82, baseTone);
+        headGrad.addColorStop(1, "rgba(0,0,0,0.45)");
+
+        ctx.fillStyle = headGrad;
+        ctx.beginPath();
+        ctx.ellipse(cx + turnX * 0.18, cy, headRx, headRy, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Android cybernetic seam lines
+        if (cfg.archetype === "android") {
+          ctx.strokeStyle = "rgba(79, 209, 197, 0.7)";
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.moveTo(cx - 32 + turnX * 0.2, cy + 4);
+          ctx.lineTo(cx - 16 + turnX * 0.3, cy + 16);
+          ctx.moveTo(cx + 32 + turnX * 0.2, cy + 4);
+          ctx.lineTo(cx + 16 + turnX * 0.3, cy + 16);
+          ctx.stroke();
+        }
+
+        // Hair / Headwear Foreground
+        ctx.fillStyle = hairCol;
+        if (cfg.hairStyle === "locs-braids" || cfg.hairStyle === "twin-braids") {
+          ctx.beginPath();
+          ctx.arc(cx + turnX * 0.18, cy - 18, headRx + 3, Math.PI, Math.PI * 2);
+          ctx.fill();
+          for (let side of [-1, 1]) {
+            for (let b = 0; b < (cfg.hairStyle === "twin-braids" ? 1 : 3); b++) {
+              const bx = cx + side * (34 + b * 6) + turnX * 0.1;
+              for (let seg = 0; seg < 7; seg++) {
+                ctx.beginPath();
+                ctx.ellipse(bx, cy - 10 + seg * 11, 5.5, 6.5, 0, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+          }
+        } else if (cfg.hairStyle === "short-taper" || cfg.hairStyle === "afro" || cfg.hairStyle === "flowing") {
+          ctx.beginPath();
+          ctx.ellipse(cx + turnX * 0.18, cy - 26, headRx + 2, 24, 0, Math.PI, Math.PI * 2);
+          ctx.fill();
+        } else if (cfg.hairStyle === "top-bun") {
+          ctx.beginPath();
+          ctx.arc(cx + turnX * 0.1, cy - 54, 18, 0, Math.PI * 2);
+          ctx.ellipse(cx + turnX * 0.18, cy - 26, headRx + 1, 22, 0, Math.PI, Math.PI * 2);
+          ctx.fill();
+        } else if (cfg.hairStyle === "turban") {
+          ctx.fillStyle = cfg.accentColor;
+          ctx.beginPath();
+          ctx.ellipse(cx + turnX * 0.18, cy - 28, headRx + 9, 28, -0.06, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (cfg.hairStyle === "hijab") {
+          ctx.strokeStyle = cfg.accentColor;
+          ctx.lineWidth = 11;
+          ctx.beginPath();
+          ctx.ellipse(cx + turnX * 0.18, cy + 2, headRx + 4, headRy + 4, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (cfg.hairStyle === "cyber-crest") {
+          ctx.fillStyle = "#4fd1c5";
+          ctx.beginPath();
+          ctx.roundRect(cx - 8 + turnX * 0.2, cy - 58, 16, 26, 6);
+          ctx.fill();
+        }
+
+        // Eyes & Blink
+        const eyeXOff = 15;
+        const eyeY = cy - 4;
+        const fx = cx + turnX * 0.42;
+        const blinking = !reduced && (Math.sin(this.time * 0.85) > 0.985);
+        const eyeR = isChild ? 6.2 : 5.0;
+
+        for (let dir of [-1, 1]) {
+          const ex = fx + dir * eyeXOff;
+          // Eyebrow
+          ctx.strokeStyle = hairCol;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.quadraticCurveTo(ex - 7, eyeY - 11, ex + 7, eyeY - 10);
+          ctx.moveTo(ex - 8, eyeY - 9);
+          ctx.quadraticCurveTo(ex, eyeY - 13 - (this.speaking ? 2 : 0), ex + 8, eyeY - 9);
+          ctx.stroke();
+
+          if (blinking) {
+            ctx.beginPath();
+            ctx.moveTo(ex - 6, eyeY);
+            ctx.lineTo(ex + 6, eyeY);
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath();
+            ctx.ellipse(ex, eyeY, eyeR + 2, eyeR, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = cfg.archetype === "android" || cfg.archetype === "hologram" ? "#38bdf8" : cfg.eyeColor;
+            ctx.beginPath();
+            ctx.arc(ex + turnX * 0.05, eyeY, eyeR * 0.68, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath();
+            ctx.arc(ex - 1.5, eyeY - 1.5, 1.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Gentle Elder Wisdom Lines
+        if (isElder) {
+          ctx.strokeStyle = "rgba(0,0,0,0.24)";
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(fx - 12, cy - 22); ctx.lineTo(fx + 12, cy - 22);
+          ctx.moveTo(fx - 18, cy + 12); ctx.quadraticCurveTo(fx - 22, cy + 20, fx - 15, cy + 26);
+          ctx.moveTo(fx + 18, cy + 12); ctx.quadraticCurveTo(fx + 22, cy + 20, fx + 15, cy + 26);
+          ctx.stroke();
+        }
+
+        // Nose
+        ctx.strokeStyle = "rgba(0,0,0,0.28)";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(fx, eyeY + 3);
+        ctx.lineTo(fx + (turnX >= 0 ? 3 : -3), cy + 11);
+        ctx.lineTo(fx - 2, cy + 12);
+        ctx.stroke();
+
+        // Expressive Mouth & Lip-Sync
+        const mouthY = cy + 24;
+        if (this.speaking) {
+          const open = 3 + Math.abs(Math.sin(this.time * 5.8)) * 7;
+          ctx.fillStyle = "#3b1219";
+          ctx.beginPath();
+          ctx.ellipse(fx, mouthY, 9, open, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.strokeStyle = "rgba(30, 10, 15, 0.72)";
+          ctx.lineWidth = 2.3;
+          ctx.beginPath();
+          ctx.moveTo(fx - 10, mouthY - 1);
+          ctx.quadraticCurveTo(fx, mouthY + 6, fx + 10, mouthY - 1);
+          ctx.stroke();
+        }
+
+        // Eyewear / AR Visor
+        if (cfg.eyewear === "round-glasses" || cfg.eyewear === "scholar-frames") {
+          ctx.strokeStyle = cfg.accentColor;
+          ctx.lineWidth = 2;
+          for (let dir of [-1, 1]) {
+            const ex = fx + dir * eyeXOff;
+            ctx.beginPath();
+            if (cfg.eyewear === "round-glasses") {
+              ctx.arc(ex, eyeY, 10, 0, Math.PI * 2);
+            } else {
+              ctx.roundRect(ex - 11, eyeY - 8, 22, 16, 4);
+            }
+            ctx.stroke();
+          }
+          ctx.beginPath();
+          ctx.moveTo(fx - 4, eyeY - 1);
+          ctx.lineTo(fx + 4, eyeY - 1);
+          ctx.stroke();
+        } else if (cfg.eyewear === "ar-visor") {
+          ctx.fillStyle = "rgba(56, 189, 248, 0.36)";
+          ctx.strokeStyle = "#4fd1c5";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(fx - 31, eyeY - 10, 62, 19, 8);
+          ctx.fill();
+          ctx.stroke();
+        }
+      }
+
+      // Hologram scanlines
+      if (cfg.archetype === "hologram") {
+        ctx.fillStyle = "rgba(56, 189, 248, 0.09)";
+        for (let sy = 0; sy < h; sy += 5) {
+          ctx.fillRect(0, sy, w, 1.5);
+        }
+      }
+
+      ctx.restore();
+      requestAnimationFrame(this.render);
+    }
+  }
+
+  global.OmniEngine3D = {
+    SpatialSonifier,
+    Sim3DEngine,
+    Avatar3DStudio
+  };
+})(window);
+
+</script>
+  <script>
+/* ==========================================================================
+   OmniMentor Adaptive Curriculum, Zero-Failure Mastery & Universal Synthesizer
+   Covers 100% of WSU EECS Tenure-Track AI (R-15807) + Any Subject on Earth
+   ========================================================================== */
+
+(function (global) {
+  "use strict";
+
+  const DEPTH_LABELS = [
+    "1. Story & Everyday Intuition",
+    "2. Visual & 3D Spatial",
+    "3. Hands-On Builder",
+    "4. Collegiate Systems",
+    "5. Ph.D. Math & Frontier"
+  ];
+
+  const CORE_COURSES = [
+    {
+      id: "robotics",
+      tag: "WSU AI Pillar 1",
+      title: "Embodied AI, World Models & Robotics",
+      scene: "robotics",
+      sliderALabel: "Base Yaw & Reach Target",
+      sliderBLabel: "World-Model Imagination Horizon",
+      summary: "Physical intelligence that perceives 3D space, imagines action consequences before moving, and manipulates the real world safely.",
+      levels: [
+        "Imagine catching a tossed apple with one hand. You do not pause to write algebra on a chalkboard—your brain runs a tiny inner movie ('If I reach here, my hand meets the apple!'). An Embodied AI World Model gives a robot that same inner imagination so it can practice safely inside its mind before moving a single motor.",
+        "Look at the 3D Robot Stage: the teal-to-violet arm joints form a kinematic chain, while the golden spheres arcing toward the green orb show the robot's 'imagined future steps' (World-Model Rollout). Drag to rotate 360 degrees and move Slider B to watch its imagination look further ahead!",
+        "Builder Recipe: Combine (1) RGB-D / LiDAR voxel occupancy sensors, (2) a latent state encoder z_t = Enc(x_t), (3) an action-conditioned predictor z_(t+1) = f(z_t, a_t), and (4) Model Predictive Control (MPC) that picks the safest trajectory in real time—used in WSU AgAID orchard robots!",
+        "Systems Architecture: Classical inverse kinematics solves J(q) * dq = dx, which struggles near singularities and deformable objects. Joint-Embedding Predictive Architectures (JEPA) and latent dynamics models plan in compact representation space at 50-100 Hz on edge GPUs without reconstructing noisy pixels.",
+        "Formal Frontier: Given partial observations o_t, learn latent transition p_theta(z_(t+1) | z_t, a_t) minimizing variational free energy or contrastive predictive loss, subject to control-barrier safety constraints h(z_t) >= 0 under sim-to-real domain randomization."
+      ],
+      scenario: {
+        prompt: "An orchard harvest robot sees a delicate peach partially hidden behind a swaying branch. What helps the robot grasp the peach gently without snapping the branch?",
+        options: [
+          {
+            text: "Move at maximum motor torque along a straight line from gripper to peach.",
+            mastery: false,
+            diagnosis: "You prioritized speed and directness—which works in empty space! In cluttered living environments, a straight high-torque path collides with the branch."
+          },
+          {
+            text: "Simulate candidate curved paths inside its 3D World Model, verify collision clearance & tactile force limits, then execute and update continuously.",
+            mastery: true,
+            praise: "Brilliant mastery! By rolling out candidate trajectories in its internal 3D world model and pairing them with compliant tactile feedback, the robot adapts smoothly as the branch sways."
+          },
+          {
+            text: "Freeze permanently whenever any obstacle voxel appears in view.",
+            mastery: false,
+            diagnosis: "Safety awareness is great! However, freezing forever prevents useful action; instead, the world model searches *around* obstacles while respecting force bounds."
+          }
+        ]
+      },
+      pivots: [
+        "Everyday Bridge: Think of threading a needle or reaching past a water glass at dinner—your hand curves *over* the glass gently rather than bulldozing straight through it.",
+        "3D Kinesthetic Cue: Watch the golden dots on the 3D canvas! Notice how they arch gracefully *above* the straight line to clear obstacles before landing on the green goal.",
+        "Socratic 3-Step Micro-Bridge: (1) Can branches move in the wind? Yes. (2) Would a blind straight push hit the branch? Yes. (3) So previewing curved low-force paths first keeps both robot and fruit safe!",
+        "Music & Craft Parallel: Like a violinist adjusting bow pressure mid-note by listening, closed-loop tactile + visual prediction refines motion every millisecond.",
+        "Contrast Experiment: Slide 'World-Model Imagination Horizon' (Slider B) down to 5% vs up to 95%—short horizons react late, while longer horizons curve smoothly early!",
+        "First-Principles Summary: Safe embodied intelligence = Sense 3D state -> Imagine multiple gentle trajectories -> Pick lowest-risk path -> Re-plan continuously."
+      ]
+    },
+    {
+      id: "genai",
+      tag: "WSU AI Pillar 2",
+      title: "Generative, Multimodal & Multi-Agent AI",
+      scene: "genai",
+      sliderALabel: "Cross-Attention Temperature & Routing",
+      sliderBLabel: "Multi-Agent Verification Orbit Speed",
+      summary: "Foundation models that weave text, vision, audio, and 3D structure together while collaborating as specialized reasoning teams.",
+      levels: [
+        "Think of a great symphony orchestra or a neighborhood barn-raising: instead of one person trying to saw wood, cook lunch, and check blueprints all at once, a Planner sketches the steps, a Researcher checks facts, a Builder creates, and a Checker verifies every beam is sturdy!",
+        "Explore the 3D Constellation: the three stacked rings represent multimodal encoder, cross-attention reasoning, and consensus layers. The four orbiting satellites (Planner, Retriever, Verifier, Empathy Mentor) pass glowing verification pulses to keep hallucinations out.",
+        "Builder Recipe: Pair a multimodal backbone with tool-calling schemas (search, math solver, code sandbox) and a Critic-Verifier loop. Never trust a single unverified pass on high-stakes tasks—let an independent verifier test claims against grounded sources.",
+        "Systems Architecture: Scaled dot-product attention computes Softmax((Q * K^T) / sqrt(d_k)) * V across interleaved visual patches, audio spectrograms, and text tokens. Multi-agent topologies reduce compounding error via structured debate, retrieval-augmented generation (RAG), and test-time compute scaling.",
+        "Formal Frontier: Optimal test-time compute allocation balances parallel tree-of-thought branching against sequential verifier-guided refinement, bounding hallucination rate via calibrated epistemic uncertainty and formal tool-grounded proofs."
+      ],
+      scenario: {
+        prompt: "A student asks an AI system to design a safe off-grid solar battery circuit. How should a multi-agent reasoning system produce the answer?",
+        options: [
+          {
+            text: "Guess plausible-sounding wire gauges from memory in one fast pass without checking amperage formulas.",
+            mastery: false,
+            diagnosis: "Fast single-pass text generation feels fluent, yet electrical safety requires exact Ohm's-law & ampacity verification rather than statistical word guessing."
+          },
+          {
+            text: "Have a Planner break down load requirements, a Tool Agent compute exact current & fuse ratings, a Safety Verifier audit thermal limits, and an Empathy Tutor explain each step clearly.",
+            mastery: true,
+            praise: "Spot on! Separating creative decomposition, exact mathematical tool execution, independent safety verification, and clear human explanation yields trustworthy engineering."
+          },
+          {
+            text: "Have ten identical agents repeat the exact same prompt with zero verification tools.",
+            mastery: false,
+            diagnosis: "Good instinct on redundancy! But identical ungrounded agents can share the same blind spot—role diversity plus deterministic verification tools is the real breakthrough."
+          }
+        ]
+      },
+      pivots: [
+        "Everyday Bridge: When baking bread for someone with allergies, one person reads the recipe, a scale weighs exact grams, and a second pair of eyes double-checks the ingredient label!",
+        "3D Kinesthetic Cue: Click the red 'Formal Verifier Agent' satellite in the 3D scene—see how it connects directly into the middle reasoning ring before any final answer exits.",
+        "Socratic 3-Step Micro-Bridge: (1) Can memory alone misremember a number? Yes. (2) Does a calculator/physics check catch arithmetic slips? Yes. (3) Combining planner + calculator + safety checker protects the learner!",
+        "Craft Parallel: Master carpenters say 'Measure twice, cut once.' Multi-agent verification is 'Reason, calculate with real tools, verify, then present.'",
+        "Contrast Experiment: Adjust Slider A in the 3D view to see how cross-attention links connect different modalities (vision + context + verification) together.",
+        "First-Principles Summary: Reliable intelligence pairs broad pattern intuition with grounded tools and independent verification."
+      ]
+    },
+    {
+      id: "humancentered",
+      tag: "WSU AI Pillar 3",
+      title: "Human-Centered, Collaborative & Responsible AI",
+      scene: "humancentered",
+      sliderALabel: "Human Agency & Shared Control",
+      sliderBLabel: "Fairness & Calibration Weight",
+      summary: "Co-persistent AI designed to amplify human dignity, accessibility, cultural sovereignty, and inclusive Land-Grant public good.",
+      levels: [
+        "A good bicycle doesn't lock you in the trunk and drive away—it multiplies the strength of *your* legs while letting you steer! Human-Centered AI treats technology as a loyal, respectful partner that honors every culture, ability, and voice.",
+        "Rotate the 3D Alignment Manifold: each node on the woven surface represents a community cohort. Watch how increasing Slider B ('Fairness & Calibration Weight') levels out deep valleys so no community gets left behind, while the golden anchor keeps human values in charge.",
+        "Builder Recipe: Build with Universal Design from day one—multi-modal I/O (voice, switch-scanning, dyslexia typography, screen-reader sonification), transparent explanations, local data ownership, and culturally affirming customization.",
+        "Systems Architecture: Responsible AI operationalizes disaggregated evaluation across demographic subgroups, equalized odds / calibration parity constraints, participatory co-design (honoring Indigenous data sovereignty such as CARE principles alongside FAIR), and calibrated human-in-the-loop shared autonomy.",
+        "Formal Frontier: Constrained Pareto optimization min_theta E[L(f_theta(x), y)] subject to max_g |ECE_g(f_theta) - ECE(f_theta)| <= epsilon, coupled with game-theoretic complementarity ensuring Human+AI team performance strictly exceeds max(Human, AI) alone."
+      ],
+      scenario: {
+        prompt: "A rural health & agricultural advisory AI performs 96% accurately in big cities, but misses 35% of cases for rural, Indigenous, and non-native-English speakers. What is the responsible human-centered engineering response?",
+        options: [
+          {
+            text: "Publish the 95% average accuracy headline and ignore small-population error rates.",
+            mastery: false,
+            diagnosis: "Overall averages often hide severe harm to underrepresented communities—a classic pitfall called 'aggregation bias.'"
+          },
+          {
+            text: "Partner directly with rural & Indigenous communities under data-sovereignty agreements, audit disaggregated subgroup calibration, add multilingual/accessible I/O, and keep human specialists in shared control.",
+            mastery: true,
+            praise: "Exemplary! Disaggregated auditing, respectful community co-design, multilingual accessibility, and human-AI shared autonomy fulfill the deepest ethics of responsible AI and the Land-Grant mission."
+          },
+          {
+            text: "Delete rural and multilingual users from evaluation so the test score looks higher.",
+            mastery: false,
+            diagnosis: "Excluding learners or communities to inflate metrics violates both scientific integrity and human dignity—every learner counts."
+          }
+        ]
+      },
+      pivots: [
+        "Everyday Bridge: If a classroom has stairs but no ramp, saying '90% of people got inside!' doesn't help the student in a wheelchair. Building a ramp helps everyone—parents with strollers, elders, and wheelchair users alike!",
+        "3D Kinesthetic Cue: Slide 'Fairness & Calibration Weight' (Slider B) from 0 to 100 on the 3D surface—watch the uneven edges rise into a balanced, harmonious dome.",
+        "Socratic 3-Step Micro-Bridge: (1) Can an average score hide one group struggling? Yes. (2) Do we find that gap by checking each group fairly? Yes. (3) Co-designing with those communities fixes the root cause!",
+        "Historical & Developmental Insight: Just as the Clark & Clark doll studies showed how deeply representation shapes a child's sense of worth, inclusive AI must honor every learner's identity, language, and agency.",
+        "Contrast Experiment: Compare opaque 'black-box commands' vs 'co-persistent partnership' where the AI explains its reasoning and yields steering authority to the human.",
+        "First-Principles Summary: Measure fairness per community, respect data sovereignty, design for all abilities, and amplify—never replace—human agency."
+      ]
+    },
+    {
+      id: "aisystems",
+      tag: "WSU AI Pillar 4",
+      title: "AI Systems, Formal Safety & Cybersecurity",
+      scene: "aisystems",
+      sliderALabel: "Simulated Cyber-Perturbation Load",
+      sliderBLabel: "Formal Safety Shield & Quantization Resilience",
+      summary: "Deploying fast, off-grid-capable AI systems with provable safety bounds and cyber-resilience for power grids and critical infrastructure.",
+      levels: [
+        "Imagine a lighthouse built to shine steadily even during a coastal storm—and powered by its own solar batteries if the main power line goes down! AI Systems & Safety engineers make sure helpful AI runs fast on modest devices, works off-grid, and cannot be tricked by digital mischief.",
+        "Inspect the 3D Cyber-Grid Stage: the central core connects six critical substations (inspired by WSU's CySER Institute and PNNL Smart Grid lab). Orange/red outer particles represent adversarial cyber attacks—raise Slider B ('Safety Shield') to watch the boundary contain every threat!",
+        "Builder Recipe: (1) Quantize weights (4-bit / 8-bit) so models run locally off-grid without cloud fees, (2) sandbox untrusted inputs & tool calls, (3) monitor out-of-distribution (OOD) anomalies, and (4) wrap physical actuators in hard deterministic safety envelopes.",
+        "Systems Architecture: High-efficiency inference combines KV-cache paging, speculative decoding, operator fusion, and hardware-aware EDA co-design. AI for cybersecurity pairs graph anomaly detection on network/SCADA telemetry with adversarial training and zero-trust attestation.",
+        "Formal Frontier: Certified adversarial robustness via randomized smoothing / Lipschitz spectral-norm bounds ||f(x + delta) - f(x)|| <= L||delta||, combined with Control Lyapunov & Barrier Functions guaranteeing invariant safe sets in cyber-physical power grids."
+      ],
+      scenario: {
+        prompt: "An AI controller helps balance a community solar microgrid. How do we ensure an adversarial cyber-spoofing packet can NEVER cause the AI to overload a transformer?",
+        options: [
+          {
+            text: "Hope attackers never discover the network IP address.",
+            mastery: false,
+            diagnosis: "'Security by obscurity' eventually fails when systems connect to real sensors; defense-in-depth assumes inputs might be noisy or adversarial."
+          },
+          {
+            text: "Combine cryptographic sensor authentication, spectral anomaly detection, and a hard deterministic physics-based Safety Barrier at the inverter that clamps commands within thermal limits.",
+            mastery: true,
+            praise: "Masterful defense-in-depth! Even if an AI model receives spoofed telemetry, cryptographic zero-trust + anomaly detection + an unbypassable physics safety barrier guarantees hardware protection."
+          },
+          {
+            text: "Give the neural network unrestricted root access to disable circuit breakers.",
+            mastery: false,
+            diagnosis: "Circuit breakers and physical safety interlocks are our last line of defense—AI should operate *inside* verified safety bounds, never override physical fuses!"
+          }
+        ]
+      },
+      pivots: [
+        "Everyday Bridge: Even the smartest cruise-control car still has physical brakes, seatbelts, and speed governors that obey physics!",
+        "3D Kinesthetic Cue: Drop Slider B below 35% on the 3D Cyber-Grid and see the outer threat nodes turn red; raise Slider B above 65% to restore certified containment.",
+        "Socratic 3-Step Micro-Bridge: (1) Could a sensor wire send bad data during a storm or attack? Yes. (2) Should software alone be allowed to melt a transformer? Never. (3) A hard physical safety clamp + cyber verification keeps the lights on!",
+        "Off-Grid Bonus: Notice how quantized local models also protect privacy and keep running when internet lines go down.",
+        "Contrast Experiment: Compare cloud-only brittle AI vs quantized local edge AI + deterministic safety shield.",
+        "First-Principles Summary: Efficient local execution + zero-trust input validation + hard physics safety bounds = trustworthy AI systems."
+      ]
+    },
+    {
+      id: "research",
+      tag: "WSU R1 Research, AgAID & PNNL Mentor",
+      title: "Open-Science Research, Thesis & Grant Studio",
+      scene: "research",
+      sliderALabel: "Interdisciplinary Bridge Spread",
+      sliderBLabel: "Experimental Ablation Rigor",
+      summary: "Everything a Tenure-Track Research Director teaches M.S./Ph.D. scholars: formulating novel hypotheses, running clean ablations, publishing openly, and winning grants.",
+      levels: [
+        "What is real scientific research? It's simply curiosity with honest receipts! You notice a real problem in your community, ask 'What if we tried X?', test it fairly against existing methods, write down what worked *and* what didn't, and share the gift freely with humanity.",
+        "Rotate the 3D Research Discovery Constellation: the purple center is your Core Hypothesis, anchored by five gold/teal/green pillars—Prior Literature, Fair Ablations, Real-World Benchmark (like AgAID farms or PNNL grids), Reproducible Code, and Public Benefit.",
+        "Builder Recipe (First-Author Paper Formula): (1) Crisp 1-sentence bottleneck statement, (2) Novel mechanism with clear intuition, (3) Baseline comparison + Ablation table removing one part at a time to prove *why* it works, (4) Honest limitations & open-source release.",
+        "Systems & Grant Architecture: Competitive proposals (NSF CAREER, USDA NIFA, DOE, community fellowships) unite Intellectual Merit (rigorous theoretical/empirical advance) with Broader Impacts (accessible education, open tools, regional/global thriving).",
+        "Formal Frontier: Causal experimental design isolates treatment effect E[Y | do(X=1)] - E[Y | do(X=0)] across random seeds, confidence intervals, and distribution shifts, preventing p-hacking and benchmark leakage."
+      ],
+      scenario: {
+        prompt: "You invent a new off-grid AI learning algorithm with three new components (A, B, and C) and it beats last year's method! How do you prove to peer reviewers which components actually caused the improvement?",
+        options: [
+          {
+            text: "Only report the single luckiest run and hide what happens when A, B, or C are turned off.",
+            mastery: false,
+            diagnosis: "Cherry-picking one lucky seed hides whether one component might actually be doing all the work (or even hurting!)."
+          },
+          {
+            text: "Run an Ablation Study across multiple random seeds testing Full (A+B+C) vs removing A, removing B, and removing C individually, reporting mean & confidence intervals.",
+            mastery: true,
+            praise: "Publication-grade rigor! An ablation matrix with multi-seed confidence intervals is the gold standard of top-tier AI conferences and honest science."
+          },
+          {
+            text: "Use more training data for your method than you give to the baseline.",
+            mastery: false,
+            diagnosis: "Good catch to watch out for! Changing training data AND algorithm at once confounds the comparison—fair science holds resources equal."
+          }
+        ]
+      },
+      pivots: [
+        "Everyday Bridge: If you add garlic, lemon, and rosemary to soup and it tastes amazing, tasting small bowls without each one tells you which ingredient made the magic!",
+        "3D Kinesthetic Cue: Click 'Ablation Matrix & Counterfactuals' in the 3D Research Constellation to inspect how it supports the central hypothesis.",
+        "Socratic 3-Step Micro-Bridge: (1) If we change 3 things at once, do we know which one helped? Not yet. (2) Testing with each piece toggled off isolates its true value? Yes! (3) That's an ablation study!",
+        "Grant-Writing Secret: Reviewers love clarity and honesty—showing exact boundaries where a method shines AND where future work remains builds instant trust.",
+        "Contrast Experiment: Move Slider B ('Experimental Ablation Rigor') up and down to visualize expanding empirical support.",
+        "First-Principles Summary: Clear problem + fair baseline + isolated ablations + reproducible open code = world-class scholarship."
+      ]
+    }
+  ];
+
+  /* ------------ Universal Self-Designing Subject Synthesizer ------------ */
+  function synthesizeCustomCourse(rawTopic, liveFacts) {
+    const topic = (rawTopic || "Universal Craft").trim();
+    const clean = topic.charAt(0).toUpperCase() + topic.slice(1);
+
+    // Extract domain flavor for rich off-grid specificity
+    let subpillars = [
+      `${clean}: Core Vocabulary & Mental Model`,
+      `${clean}: Underlying Cause-and-Effect Mechanics`,
+      `${clean}: Hands-On Tools & First Project`,
+      `${clean}: Common Pitfalls & Self-Correction`,
+      `${clean}: Mastery Synthesis & Teaching Others`,
+      `${clean}: Community & Livelihood Application`
+    ];
+
+    let analogy = `Learning ${clean} is like learning to navigate a landscape: first you spot the big landmarks so you never feel lost, then you walk one small trail hands-on until your muscles and intuition click together naturally.`;
+    let builder = `Hands-On Micro-Project for ${clean}: Start with a 15-minute minimum viable prototype using zero-cost tools around you. Change ONE variable, observe what shifts, journal the result, and iterate.`;
+    let formal = `First-Principles Structure of ${clean}: Decompose the domain into conserved invariants, state variables, feedback loops, and boundary constraints—then test hypotheses systematically.`;
+
+    if (liveFacts && liveFacts.summary) {
+      analogy = `${liveFacts.summary}\n\nIntuitive Entry Point: ${analogy}`;
+    }
+    if (liveFacts && liveFacts.papers && liveFacts.papers.length > 0) {
+      formal += `\n\nLive Open-Access Frontier References:\n` +
+        liveFacts.papers.map((p, idx) => `• [${idx + 1}] ${p.title} (${p.year || "recent"})`).join("\n");
+    }
+
+    return {
+      id: "custom-" + clean.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 28),
+      tag: liveFacts && liveFacts.online ? "Self-Designed + Live Web" : "Self-Designed Off-Grid",
+      title: clean,
+      scene: "universal",
+      customTopic: clean,
+      customLabels: subpillars,
+      sliderALabel: `${clean}: Structural Perspective`,
+      sliderBLabel: `${clean}: Complexity & Coupling`,
+      summary: `Custom mastery pathway self-designed around "${clean}" — tailored dynamically to your pace with zero failure states.`,
+      levels: [
+        analogy,
+        `Explore the 3D "${clean}" Concept Sculpture on the left! Drag to rotate and click each glowing sphere (${subpillars.slice(0, 3).join(", ")}...) to see how the parts of ${clean} connect spatially rather than as isolated flashcards.`,
+        builder,
+        `Systems Integration in ${clean}: Connect foundational rules to real-world constraints (efficiency, safety, sustainability, cost, and human ergonomics). Notice how each sub-skill reinforces the others in a feedback loop.`,
+        formal
+      ],
+      scenario: {
+        prompt: `When mastering "${clean}" from scratch, what strategy guarantees steady, frustration-free mastery without burnout or failure?`,
+        options: [
+          {
+            text: `Try to memorize 500 disconnected terms in ${clean} overnight before touching a single real example.`,
+            mastery: false,
+            diagnosis: `Cramming abstract vocabulary without a living mental model overloads working memory—your brain learns 10x faster when anchored to cause-and-effect!`
+          },
+          {
+            text: `Build a clear 3D/visual mental model of ${clean}'s core principle, test a tiny hands-on example immediately, and let mistakes guide the next gentle adjustment.`,
+            mastery: true,
+            praise: `Exactly right! Anchoring "${clean}" in first-principles intuition + immediate low-stakes experimentation builds permanent neural pathways.`
+          },
+          {
+            text: `Give up if the first explanation of ${clean} feels unfamiliar.`,
+            mastery: false,
+            diagnosis: `If an explanation feels unfamiliar, the *explanation* failed—never you! Switching from jargon to visual/tactile analogy unlocks the door.`
+          }
+        ]
+      },
+      pivots: [
+        `Everyday Analogy for ${clean}: Think of how you learned to ride a bike or cook a favorite meal—nobody handed you a 400-page manual first; you felt balance in small, safe tries!`,
+        `3D Spatial Focus: Rotate the 3D sculpture of ${clean} and click the center node—every outer detail is just a branch growing from one simple trunk.`,
+        `Socratic 3-Step Micro-Bridge: (1) What is the single main job ${clean} accomplishes? (2) What goes in, and what comes out? (3) Try one tiny example right now—you already own the core idea!`,
+        `Teach-Back Trick: Pretend you're explaining ${clean} in two sentences to a curious 9-year-old cousin—everything extraneous melts away.`,
+        `Contrast Lens: Ask "What breaks in the real world if ${clean} is missing?" Seeing the gap makes its purpose crystal clear.`,
+        `Infinite Patience Promise: We can break ${clean} into as many bite-sized steps, drawings, stories, or hands-on recipes as you want—there is no clock and no failing grade.`
+      ]
+    };
+  }
+
+  /* ------------ Live Web & Local LLM Discovery Engine ------------ */
+  async function fetchLiveTopicKnowledge(topic, langCode) {
+    const lang = (langCode || "en-US").split("-")[0] || "en";
+    const result = { online: false, summary: "", sourceUrl: "", papers: [] };
+    if (!navigator.onLine) return result;
+
+    // 1. Query Wikipedia REST Summary API (CORS-enabled, $0, multilingual!)
+    try {
+      const wikiUrl = `https://${encodeURIComponent(lang)}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic.trim())}`;
+      const resp = await fetch(wikiUrl, { method: "GET" });
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data && data.extract) {
+          result.online = true;
+          result.summary = data.extract;
+          result.sourceUrl = (data.content_urls && data.content_urls.desktop && data.content_urls.desktop.page) || "";
+        }
+      } else if (lang !== "en") {
+        // Fallback to English Wikipedia if specific language article title differs
+        const enResp = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic.trim())}`);
+        if (enResp.ok) {
+          const enData = await enResp.json();
+          if (enData && enData.extract) {
+            result.online = true;
+            result.summary = enData.extract;
+            result.sourceUrl = (enData.content_urls && enData.content_urls.desktop && enData.content_urls.desktop.page) || "";
+          }
+        }
+      }
+    } catch (_) {
+      // Offline or blocked — handled gracefully
+    }
+
+    // 2. Query OpenAlex Open-Access Scholarly Database (CORS-enabled, $0, no key needed!)
+    try {
+      const oaUrl = `https://api.openalex.org/works?search=${encodeURIComponent(topic.trim())}&per-page=3`;
+      const oaResp = await fetch(oaUrl);
+      if (oaResp.ok) {
+        const oaData = await oaResp.json();
+        if (oaData && Array.isArray(oaData.results)) {
+          result.online = true;
+          result.papers = oaData.results.map((w) => ({
+            title: w.title || "Untitled Open-Access Study",
+            year: w.publication_year,
+            url: (w.open_access && w.open_access.oa_url) || w.doi || ""
+          }));
+        }
+      }
+    } catch (_) {
+      // Graceful off-grid fallback
+    }
+
+    return result;
+  }
+
+  /* ------------ Interactive Conversational Socratic Tutor ------------ */
+  async function generateMentorReply(question, activeCourse, depthIdx, avatarCfg, langCode, ollamaEndpoint) {
+    const q = (question || "").trim();
+    if (!q) return "";
+
+    // Optional Free Local Off-Grid LLM Bridge (Ollama / Local OpenAI-Compatible)
+    if (ollamaEndpoint) {
+      try {
+        const sys = `You are ${avatarCfg.name}, a patient, culturally affirming, zero-failure universal educator. Never fail or shame the student. Adapt to level ${depthIdx + 1}/5 in language ${langCode}. Current topic: ${activeCourse.title}. Keep response warm, clear, concrete, and concise.`;
+        const r = await fetch(ollamaEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            model: "llama3.2",
+            stream: false,
+            messages: [
+              { role: "system", content: sys },
+              { role: "user", content: q }
+            ]
+          })
+        });
+        if (r.ok) {
+          const j = await r.json();
+          if (j && j.message && j.message.content) return j.message.content;
+        }
+      } catch (_) {
+        // Fall through seamlessly to built-in Socratic & Live-Web engine
+      }
+    }
+
+    const lower = q.toLowerCase();
+
+    // Detect if student wants a simpler or alternate explanation
+    if (/simpler|don't get|confused|hard|lost|example|analogy|eli5|child/.test(lower)) {
+      const pivot = activeCourse.pivots[Math.floor(Math.random() * activeCourse.pivots.length)];
+      return `Thank you for telling me—whenever something feels tangled, that means it's my job to explain it more clearly! Let's shift gears completely:\n\n${pivot}\n\nWant to try touching one sphere on the 3D stage together, or break that into an even smaller step?`;
+    }
+
+    // Detect if student asks to learn a brand-new topic right inside chat
+    const teachMatch = q.match(/(?:teach me|learn about|what is|how does|explain)\s+(.{3,60})/i);
+    if (teachMatch) {
+      const subject = teachMatch[1].replace(/[?.!]+$/, "").trim();
+      const live = await fetchLiveTopicKnowledge(subject, langCode);
+      if (live.online && live.summary) {
+        const paperLine = live.papers.length
+          ? `\n\nRecent research discovery: "${live.papers[0].title}" (${live.papers[0].year}).`
+          : "";
+        return `Great curiosity about "${subject}"! Here is a clear synthesis grounded in live open knowledge:\n\n${live.summary}${paperLine}\n\nTip: Click "Design Custom Course" above with "${subject}" and I will sculpt a full 3D interactive model and 5-level mastery module for it!`;
+      }
+      return `I love that question about "${subject}"! At its heart, we understand "${subject}" best in three gentle steps:\n1. Spot its core purpose (what real problem does it solve?).\n2. Trace one input all the way to its output.\n3. Test one hands-on example where we adjust a single knob.\n\nType "${subject}" into the Universal Subject Designer bar to spin up its custom 3D interactive model right now!`;
+    }
+
+    // Grounded response combining current course & depth level
+    const baseInsight = activeCourse.levels[depthIdx] || activeCourse.levels[0];
+    return `Here is how "${q}" connects directly to ${activeCourse.title} at your current depth (${DEPTH_LABELS[depthIdx]}):\n\n${baseInsight}\n\nNext micro-step: Try dragging Sliders A & B below the 3D viewport while watching how the structure responds—what pattern catches your eye?`;
+  }
+
+  /* ------------ Research Paper & Grant Proposal Blueprint Generator ------------ */
+  function generateResearchBlueprint(kind, domain, problem, communityImpact) {
+    const dom = domain || "Embodied & Human-Centered Off-Grid AI";
+    const prob = problem || "High compute barriers and brittle out-of-distribution failures in rural/off-grid environments";
+    const impact = communityImpact || "Free multilingual mastery education, precision sustainable agriculture (AgAID), and resilient community microgrids";
+
+    if (kind === "grant") {
+      return [
+        `=== COMPETITIVE GRANT BLUEPRINT (NSF CAREER / USDA NIFA / DOE / LAND-GRANT) ===`,
+        `Project Title: Co-Persistent, Verifiably Safe ${dom} for Universal Community Resilience`,
+        ``,
+        `1. INTELLECTUAL MERIT`,
+        `• Bottleneck Addressed: ${prob}.`,
+        `• Core Innovation: Unifies quantized off-grid inference, action-conditioned 3D world modeling, and formal barrier-certificate verification.`,
+        `• Evaluation Plan: Multi-seed ablation studies across simulated perturbations + real-world WSU/PNNL/community testbeds with disaggregated subgroup fairness guarantees.`,
+        ``,
+        `2. BROADER IMPACTS & LAND-GRANT EXTENSION`,
+        `• Societal Benefit: ${impact}.`,
+        `• Universal Accessibility: Zero-cost cross-platform release with WCAG multi-modal I/O (voice, switch-scanning, audio sonification) in 14+ languages.`,
+        `• Student Mentorship: Open-access reproducible curriculum training undergraduate, M.S., Ph.D., and independent community researchers alike.`
+      ].join("\n");
+    }
+
+    return [
+      `=== TOP-TIER CONFERENCE / JOURNAL PAPER ARCHITECT ===`,
+      `Working Title: Toward Zero-Failure ${dom}: Grounded World Modeling under Resource Constraints`,
+      ``,
+      `• Abstract Hook: While foundation models excel on cloud benchmarks, ${prob.toLowerCase()} limits equitable real-world deployment.`,
+      `• Key Contributions:`,
+      `  1) A lightweight modular architecture enabling real-time local execution on commodity hardware.`,
+      `  2) Formal safety & calibration bounds across diverse demographic and environmental shifts.`,
+      `  3) Open reproducible benchmark demonstrating gains in ${impact.toLowerCase()}.`,
+      `• Planned Ablation Table:`,
+      `  [Baseline] vs [+Latent World Rollout] vs [+Verifier Agent] vs [Full Co-Persistent System (Ours)]`,
+      `  Metrics: Task Success (%), Worst-Group Calibration Error (ECE), Energy/Inference (mJ), Human Agency Score.`
+    ].join("\n");
+  }
+
+  global.OmniCurriculum = {
+    DEPTH_LABELS,
+    CORE_COURSES,
+    synthesizeCustomCourse,
+    fetchLiveTopicKnowledge,
+    generateMentorReply,
+    generateResearchBlueprint
+  };
+})(window);
+
+</script>
+  <script>
+/* ==========================================================================
+   OmniMentor Maslow's Hierarchy Sanctuary & Student Income Innovator
+   Anticipates physiological, safety, financial, social, & esteem distractors
+   and generates concrete off-grid & online solutions + ethical income paths
+   ========================================================================== */
+
+(function (global) {
+  "use strict";
+
+  const MASLOW_TIERS = [
+    {
+      id: "physiological",
+      name: "1. Physiological Foundation (Nutrition, Rest, Hydration, Energy)",
+      color: "#48bb78",
+      prompt: "Are hunger, exhaustion, dehydration, physical discomfort, or low device battery making it hard to focus?",
+      quickActions: [
+        "Switch lessons to 3-minute gentle Micro-Wins + enable OLED Battery-Saver mode for off-grid solar conservation.",
+        "Off-Grid Complete-Protein Meal Formula (~$1.80/day): Combine 1 cup lentils/beans + 1 cup rice/oats + 1 tbsp seeds/oil + pinch iodized salt & vitamin-C greens/citrus (complete 9 essential amino acids, shelf-stable for months without refrigeration).",
+        "Brain Hydration & Focus Electrolyte: 1 liter clean water + tiny pinch salt + splash lemon/fruit or 1/2 tsp honey—restores prefrontal attention within 15 minutes.",
+        "Ultradian Neural Recovery: Take a guilt-free 20-minute Non-Sleep Deep Rest (NSDR) or 4-7-8 breath reset; memory consolidation literally happens *during* rest!"
+      ]
+    },
+    {
+      id: "safety",
+      name: "2. Safety, Shelter & Financial Stability (Zero-Panic Livelihood)",
+      color: "#f6ad55",
+      prompt: "Are bills, rent, tuition, job uncertainty, or noisy/unsafe surroundings weighing on your mind?",
+      quickActions: [
+        "Activate the 'Learn-to-Earn Income Architect' on the right to turn even beginner modules into immediate local or online ethical income!",
+        "Zero-Cost Immediate Relief Navigators: Dial/visit 211 (US/Canada) or local Land-Grant University Extension & community mutual-aid pantries; apply for Lifeline utility/broadband waivers and sliding-scale ($0) Federally Qualified Health Centers.",
+        "Emergency Triage Budget Rule: Protect the 'Four Walls' first (1. Food, 2. Utilities/Water, 3. Shelter, 4. Essential Transport/Tools) before any unsecured creditor; use our hardship letter template to request fee waivers.",
+        "Portable Micro-Sanctuary: Use steady brown/rain audio masking or downloadable offline study cards so you can learn calmly in crowded rooms or transit."
+      ]
+    },
+    {
+      id: "belonging",
+      name: "3. Love, Belonging & Cultural Connection",
+      color: "#38bdf8",
+      prompt: "Feeling isolated, misunderstood by people around you, or unseen in traditional classrooms?",
+      quickActions: [
+        "Export a Co-Persistent Study Pod Capsule (.copersist.json) to learn alongside a friend, sibling, or local library group—teaching one friend doubles your own retention!",
+        "Customize your Mentor's heritage, age, attire, and voice in the Avatar Studio so your learning space feels warmly affirming and culturally yours.",
+        "Family Boundary Script: 'I am spending 25 focused minutes building a practical skill that can help support our household—can we catch up right at the top of the hour?'"
+      ]
+    },
+    {
+      id: "esteem",
+      name: "4. Esteem, Dignity & Freedom from Academic Shame",
+      color: "#a78bfa",
+      prompt: "Feeling impostor syndrome, past school trauma, or fear of 'not having credentials'?",
+      quickActions: [
+        "Remember: Credentials measure institutional gatekeeping; *competence and artifacts* solve real human problems. Michael Faraday transformed electromagnetism with minimal formal schooling!",
+        "Every single exploratory click in OmniMentor logs verifiable Proof-of-Mastery rather than punitive grades.",
+        "Generate a verifiable Portfolio Project Brief below to showcase tangible work rather than paper titles."
+      ]
+    },
+    {
+      id: "actualization",
+      name: "5. Self-Actualization & Community Stewardship",
+      color: "#4fd1c5",
+      prompt: "Ready to channel your curiosity into original inventions, art, clean energy, or helping neighbors?",
+      quickActions: [
+        "Combine two different fields in the Universal Subject Designer (e.g., 'Robotics + Permaculture' or 'AI Safety + Local Microgrids') to pioneer a novel niche!",
+        "Use the Research & Grant Studio to draft an open-science paper or community micro-grant proposal."
+      ]
+    }
+  ];
+
+  function diagnoseNeeds(scores) {
+    // scores: { physiological, safety, belonging, esteem, actualization } 1..10 (1 = urgent need, 10 = thriving)
+    const entries = Object.entries(scores).sort((a, b) => a[1] - b[1]);
+    const lowestKey = entries[0][0];
+    const lowestVal = entries[0][1];
+    const tier = MASLOW_TIERS.find((t) => t.id === lowestKey) || MASLOW_TIERS[0];
+
+    let modeRecommendation = "Balanced Exploration Mode: Your foundation looks steady! Ready for deep 3D interactive building.";
+    if (lowestVal <= 4) {
+      modeRecommendation = `Sanctuary Priority Activated (${tier.name.split("(")[0].trim()}): High life-interference detected (${lowestVal}/10). Lesson pacing automatically softened to stress-free 3-minute micro-wins while surfacing immediate practical relief below.`;
+    } else if (lowestVal <= 6) {
+      modeRecommendation = `Gentle Buffer Mode (${tier.name.split("(")[0].trim()} at ${lowestVal}/10): Pairing bite-sized visual learning with proactive support so small stressors don't snowball.`;
+    }
+
+    return {
+      priorityTier: tier,
+      lowestVal,
+      modeRecommendation
+    };
+  }
+
+  function generateIncomeBlueprint(opts) {
+    const skill = opts.skill || "AI Literacy, Automation & Interactive Systems";
+    const env = opts.environment || "hybrid"; // offgrid | online | hybrid
+    const hours = Number(opts.hours || 6);
+    const goal = opts.goal || "$300–$1,200/month ethical supplemental livelihood";
+
+    const pathways = [];
+
+    if (env === "offgrid" || env === "hybrid") {
+      pathways.push(
+        `1. LOCAL OFF-GRID TECH & AI STEWARDSHIP ($35–$75/hr or barter/co-op credit):`,
+        `   • Help local small farms, clinics, repair shops, or elders set up private, $0-monthly offline tools (local inventory trackers, solar load calculators, offline LLM/document search, hardware troubleshooting) applying your "${skill}" mastery.`,
+        `   • Zero-Capital First Step: Offer a free 20-minute energy/workflow audit to 3 local businesses; charge only a fair flat fee once you save them measurable hours or utility costs.`,
+        ``,
+        `2. COMMUNITY MICRO-ACADEMY & PEER TUTORING PODS ($20–$50/session):`,
+        `   • Host small-group hands-on weekend workshops at a community center, library, or grange hall using OmniMentor's free shareable 3D modules to teach youth or career-changers "${skill}".`
+      );
+    }
+
+    if (env === "online" || env === "hybrid") {
+      pathways.push(
+        `3. VERIFIED PORTFOLIO MICRO-SERVICES & WORKFLOW AUTOMATION ($150–$600/project):`,
+        `   • Package "${skill}" into a fixed-scope 48-hour deliverable for small organizations: clean data pipelines, accessible multilingual web tools, technical documentation, or safety/QA testing.`,
+        ``,
+        `4. PAID OPEN-SCIENCE FELLOWSHIPS, BOUNTIES & MICRO-GRANTS (Non-Dilutive Stipends):`,
+        `   • Apply to open-source bug/documentation bounties, civic-tech fellowships, USDA SARE farmer-researcher grants, or undergraduate/independent research stipends using the Grant Studio blueprint.`
+      );
+    }
+
+    return [
+      `=== ETHICAL LEARN-TO-EARN LIVELIHOOD BLUEPRINT ===`,
+      `Mastery Anchor : ${skill}`,
+      `Operating Mode : ${env.toUpperCase()} | Time Budget: ~${hours} hrs/week`,
+      `Target Outcome : ${goal} (without debt or credential gatekeeping)`,
+      `------------------------------------------------------------`,
+      ...pathways,
+      ``,
+      `=== READY-TO-SEND 3-SENTENCE OUTREACH / FLYER TEMPLATE ===`,
+      `"Hello! I build practical, reliable solutions in ${skill} focused on saving time and cutting recurring software/energy costs. I noticed an opportunity where a lightweight custom tool could streamline your daily workflow with zero monthly subscription fees. Would you be open to a quick 10-minute demo this week—with zero obligation unless you love the result?"`,
+      ``,
+      `=== WEEKLY SUSTAINABLE RHYTHM (${hours} HRS TOTAL — ZERO BURNOUT) ===`,
+      `• ${Math.max(1, Math.round(hours * 0.35))} hrs: Deepen mastery & build 1 demonstrable portfolio artifact in OmniMentor`,
+      `• ${Math.max(1, Math.round(hours * 0.25))} hrs: Share helpful demos / connect with 3 local or online community partners`,
+      `• ${Math.max(1, Math.round(hours * 0.40))} hrs: Deliver high-care work, rest deeply, and reinvest in your health`
+    ].join("\n");
+  }
+
+  global.OmniMaslow = {
+    MASLOW_TIERS,
+    diagnoseNeeds,
+    generateIncomeBlueprint
+  };
+})(window);
+
+</script>
+  <script>
+/* ==========================================================================
+   OmniMentor Core Application Controller, Accessibility I/O & Co-Persistence
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "omnimentor_copersist_v1";
+
+  const AVATAR_PRESETS = [
+    {
+      label: "Dr. Amina (Afro-Diasporic Mentor)",
+      cfg: { name: "Dr. Amina", archetype: "human", heritage: "afro-diasporic", skinTone: "#6b3e26", ageGroup: "educator", hairStyle: "locs-braids", hairColor: "#1b1716", outfit: "woven-traditional", outfitColor: "#2b6cb0", accentColor: "#f6ad55", eyewear: "scholar-frames" }
+    },
+    {
+      label: "Elder Tahoma (Indigenous Scholar)",
+      cfg: { name: "Elder Tahoma", archetype: "human", heritage: "indigenous-first-nations", skinTone: "#9c5f3c", ageGroup: "wise-elder", hairStyle: "twin-braids", hairColor: "#cbd5e1", outfit: "woven-traditional", outfitColor: "#744210", accentColor: "#4fd1c5", eyewear: "none" }
+    },
+    {
+      label: "Aether-9 (Empathetic Android)",
+      cfg: { name: "Aether-9", archetype: "android", heritage: "synth-iridescent", skinTone: "#94a3b8", ageGroup: "educator", hairStyle: "cyber-crest", hairColor: "#4fd1c5", outfit: "exo-suit", outfitColor: "#1e293b", accentColor: "#4fd1c5", eyewear: "ar-visor" }
+    },
+    {
+      label: "Mateo (Youth Peer Buddy)",
+      cfg: { name: "Mateo", archetype: "human", heritage: "latine", skinTone: "#b97c50", ageGroup: "child-peer", hairStyle: "short-taper", hairColor: "#241914", outfit: "streetwear", outfitColor: "#0d9488", accentColor: "#ffd166", eyewear: "none" }
+    },
+    {
+      label: "Prof. Mei-Ling (Systems Architect)",
+      cfg: { name: "Prof. Mei-Ling", archetype: "human", heritage: "east-asian", skinTone: "#e6be9a", ageGroup: "professor", hairStyle: "top-bun", hairColor: "#18181b", outfit: "lab-coat", outfitColor: "#334155", accentColor: "#38bdf8", eyewear: "round-glasses" }
+    },
+    {
+      label: "Dr. Arjun (Grid & Physics Sage)",
+      cfg: { name: "Dr. Arjun", archetype: "human", heritage: "south-asian", skinTone: "#824f32", ageGroup: "professor", hairStyle: "turban", hairColor: "#1c1917", outfit: "academic-regalia", outfitColor: "#1e3a8a", accentColor: "#f59e0b", eyewear: "scholar-frames" }
+    },
+    {
+      label: "Ustadha Layla (Ethics & Logic)",
+      cfg: { name: "Layla", archetype: "human", heritage: "mena", skinTone: "#cfa07a", ageGroup: "educator", hairStyle: "hijab", hairColor: "#1f1a17", outfit: "cozy-sweater", outfitColor: "#4c1d95", accentColor: "#f6ad55", eyewear: "round-glasses" }
+    },
+    {
+      label: "Nova-Bit (Child-Friendly Bot)",
+      cfg: { name: "Nova-Bit", archetype: "companion-bot", heritage: "synth-iridescent", skinTone: "#e2e8f0", ageGroup: "child-peer", hairStyle: "cyber-crest", hairColor: "#38bdf8", outfit: "exo-suit", outfitColor: "#0f766e", accentColor: "#ffd166", eyewear: "none" }
+    }
+  ];
+
+  const SKIN_SWATCHES = [
+    "#361c12", "#4e2a1b", "#6b3e26", "#865236", "#9c5f3c", "#b97c50",
+    "#cfa07a", "#e2b896", "#f1ceb1", "#f8dfd0", "#94a3b8", "#38bdf8"
+  ];
+
+  const state = {
+    lang: "en-US",
+    theme: "dark",
+    activeCourseId: "robotics",
+    depthIdx: 0,
+    pivotIdx: 0,
+    masteredIds: [],
+    customCourses: [],
+    maslow: { physiological: 7, safety: 7, belonging: 8, esteem: 8, actualization: 9 },
+    accessibility: {
+      fontScale: 100,
+      dyslexia: false,
+      bionic: false,
+      ruler: false,
+      reducedMotion: false,
+      switchScan: false,
+      scanMs: 1800,
+      dwellClick: false,
+      sonify: false
+    },
+    ollamaUrl: "",
+    avatar: Object.assign({}, AVATAR_PRESETS[0].cfg)
+  };
+
+  let sim3D = null;
+  let avatar3D = null;
+  let sonifier = null;
+  let scanTimer = null;
+  let scanIndex = 0;
+  let dwellTimer = null;
+  let broadcast = null;
+
+  /* -------------------- Persistence & Co-Persistence Sync -------------------- */
+  function loadState() {
+    try {
+      // Check URL Share Seed first
+      if (window.location.hash && window.location.hash.startsWith("#seed=")) {
+        const raw = decodeURIComponent(window.location.hash.slice(6));
+        const parsed = JSON.parse(atob(raw));
+        if (parsed && typeof parsed === "object") {
+          Object.assign(state, parsed);
+        }
+      } else {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          Object.assign(state, parsed);
+          if (parsed.avatar) state.avatar = Object.assign({}, AVATAR_PRESETS[0].cfg, parsed.avatar);
+          if (parsed.accessibility) state.accessibility = Object.assign(state.accessibility, parsed.accessibility);
+          if (parsed.maslow) state.maslow = Object.assign(state.maslow, parsed.maslow);
+        }
+      }
+    } catch (_) {}
+  }
+
+  function saveState(skipBroadcast) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (!skipBroadcast && broadcast) {
+        broadcast.postMessage({ type: "STATE_SYNC", payload: state });
+      }
+    } catch (_) {}
+  }
+
+  function initCoPersistenceChannel() {
+    if ("BroadcastChannel" in window) {
+      broadcast = new BroadcastChannel("omnimentor-copersist");
+      broadcast.onmessage = (ev) => {
+        if (ev.data && ev.data.type === "STATE_SYNC") {
+          Object.assign(state, ev.data.payload);
+          applyAllStateToUI();
+          logCoPersist("Co-persistent peer tab synchronized.");
+        }
+      };
+    }
+  }
+
+  function logCoPersist(msg) {
+    const el = document.getElementById("copersist-log");
+    if (el) {
+      const ts = new Date().toLocaleTimeString();
+      el.textContent = `[${ts}] ${msg}\n` + el.textContent.slice(0, 600);
+    }
+  }
+
+  /* -------------------- Helpers -------------------- */
+  function getAllCourses() {
+    return OmniCurriculum.CORE_COURSES.concat(state.customCourses || []);
+  }
+
+  function getActiveCourse() {
+    const all = getAllCourses();
+    return all.find((c) => c.id === state.activeCourseId) || all[0];
+  }
+
+  function formatBionic(text) {
+    if (!state.accessibility.bionic) return escapeHTML(text).replace(/\n/g, "<br>");
+    return escapeHTML(text)
+      .split(/(\s+)/)
+      .map((tok) => {
+        if (/^\s+$/.test(tok) || tok.length < 2) return tok;
+        const cut = Math.ceil(tok.length * 0.45);
+        return `<b class="bionic-lead">${tok.slice(0, cut)}</b>${tok.slice(cut)}`;
+      })
+      .join("")
+      .replace(/\n/g, "<br>");
+  }
+
+  function escapeHTML(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function setMentorSpeech(text, autoSpeak) {
+    const box = document.getElementById("mentor-speech");
+    if (box) box.textContent = text;
+    if (autoSpeak) speakText(text);
+  }
+
+  /* -------------------- Speech Synthesis (TTS) & Voice Input (STT) -------------------- */
+  function populateVoices() {
+    if (!("speechSynthesis" in window)) return;
+    const sel = document.getElementById("av-voice-select");
+    if (!sel) return;
+    const voices = window.speechSynthesis.getVoices();
+    const prev = sel.value;
+    sel.innerHTML = `<option value="">Auto-Match Language (${state.lang})</option>`;
+    voices.forEach((v, idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(idx);
+      opt.textContent = `${v.name} (${v.lang})`;
+      sel.appendChild(opt);
+    });
+    if (prev) sel.value = prev;
+  }
+
+  function speakText(text) {
+    if (!("speechSynthesis" in window)) {
+      avatar3D.speaking = true;
+      setTimeout(() => { avatar3D.speaking = false; }, 2200);
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = state.lang;
+    utter.rate = Number(state.avatar.voiceRate || 1.0);
+    utter.pitch = Number(state.avatar.voicePitch || 1.0);
+
+    const sel = document.getElementById("av-voice-select");
+    const voices = window.speechSynthesis.getVoices();
+    if (sel && sel.value !== "" && voices[Number(sel.value)]) {
+      utter.voice = voices[Number(sel.value)];
+    } else {
+      const langPrefix = state.lang.split("-")[0];
+      const match = voices.find((v) => v.lang.toLowerCase().startsWith(langPrefix.toLowerCase()));
+      if (match) utter.voice = match;
+    }
+
+    utter.onstart = () => { if (avatar3D) avatar3D.speaking = true; };
+    utter.onend = () => { if (avatar3D) avatar3D.speaking = false; };
+    utter.onerror = () => { if (avatar3D) avatar3D.speaking = false; };
+    window.speechSynthesis.speak(utter);
+  }
+
+  function startVoiceInput() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      setMentorSpeech("Browser speech recognition is unavailable offline on this engine—type anytime in the chat box or use Single-Switch / Keyboard controls!", false);
+      return;
+    }
+    const rec = new SR();
+    rec.lang = state.lang;
+    rec.interimResults = false;
+    setMentorSpeech("Listening... Speak a question or command ('rotate left', 'zoom in', 'explain simpler', 'sanctuary', or 'teach me ...')!", false);
+    rec.onresult = (ev) => {
+      const transcript = ev.results[0][0].transcript || "";
+      handleVoiceOrChatCommand(transcript, true);
+    };
+    rec.onerror = () => {
+      setMentorSpeech("I didn't catch clear audio—feel free to try again or type your request below.", false);
+    };
+    rec.start();
+  }
+
+  async function handleVoiceOrChatCommand(input, fromVoice) {
+    const clean = input.trim();
+    if (!clean) return;
+    appendChat("learner", clean);
+
+    const low = clean.toLowerCase();
+    if (low.includes("rotate left")) { sim3D.yaw -= 0.35; setMentorSpeech("Rotated the 3D model left for you!", fromVoice); return; }
+    if (low.includes("rotate right")) { sim3D.yaw += 0.35; setMentorSpeech("Rotated the 3D model right!", fromVoice); return; }
+    if (low.includes("zoom in")) { sim3D.zoom = Math.min(3.0, sim3D.zoom * 1.25); setMentorSpeech("Zoomed closer into the 3D structure.", fromVoice); return; }
+    if (low.includes("zoom out")) { sim3D.zoom = Math.max(0.45, sim3D.zoom * 0.8); setMentorSpeech("Zoomed out for the big-picture view.", fromVoice); return; }
+    if (low.includes("sanctuary") || low.includes("stressed") || low.includes("tired")) {
+      switchTab("maslow");
+      setMentorSpeech("Opening your Sanctuary & Thriving space. Your well-being always comes first.", true);
+      return;
+    }
+
+    const course = getActiveCourse();
+    const reply = await OmniCurriculum.generateMentorReply(
+      clean,
+      course,
+      state.depthIdx,
+      state.avatar,
+      state.lang,
+      state.ollamaUrl
+    );
+    appendChat("mentor", reply);
+    setMentorSpeech(reply, fromVoice);
+  }
+
+  function appendChat(role, text) {
+    const log = document.getElementById("chat-log");
+    if (!log) return;
+    const div = document.createElement("div");
+    div.className = "msg " + role;
+    div.textContent = (role === "mentor" ? `${state.avatar.name}: ` : "You: ") + text;
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  /* -------------------- Rendering UI Sections -------------------- */
+  function applyLocalization() {
+    const s = OmniI18n.getStrings(state.lang);
+    document.documentElement.lang = state.lang;
+    document.documentElement.dir = OmniI18n.isRTL(state.lang) ? "rtl" : "ltr";
+
+    const map = {
+      "app-title": s.appTitle,
+      "app-sub": s.appSub,
+      "tab-learn-lbl": s.tabLearn,
+      "tab-avatar-lbl": s.tabAvatar,
+      "tab-research-lbl": s.tabResearch,
+      "tab-maslow-lbl": s.tabMaslow,
+      "tab-access-lbl": s.tabAccess,
+      "btn-speak-lbl": s.speakBtn,
+      "btn-voice-lbl": s.listenBtn,
+      "btn-pivot-lbl": s.pivotBtn,
+      "btn-design-course": s.designBtn
+    };
+    Object.keys(map).forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = map[id];
+    });
+    const inp = document.getElementById("custom-subject-input");
+    if (inp) inp.placeholder = s.designPlaceholder;
+  }
+
+  function renderCourseStrip() {
+    const strip = document.getElementById("course-strip");
+    if (!strip) return;
+    strip.innerHTML = "";
+    getAllCourses().forEach((c) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pillar-card" + (c.id === state.activeCourseId ? " selected" : "");
+      const done = state.masteredIds.includes(c.id) ? " ★ Mastered" : "";
+      btn.innerHTML = `<div class="pillar-tag">${escapeHTML(c.tag)}${done}</div><div class="pillar-name">${escapeHTML(c.title)}</div>`;
+      btn.addEventListener("click", () => {
+        state.activeCourseId = c.id;
+        state.pivotIdx = 0;
+        renderCourseStrip();
+        renderActiveLesson();
+        saveState();
+      });
+      strip.appendChild(btn);
+    });
+
+    const badge = document.getElementById("mastery-badge");
+    if (badge) {
+      badge.textContent = `Mastered: ${state.masteredIds.length} | Zero Failures`;
+    }
+  }
+
+  function renderActiveLesson() {
+    const course = getActiveCourse();
+    if (!course) return;
+
+    if (sim3D) {
+      sim3D.setScene(course.scene, course.customTopic || course.title, course.customLabels);
+    }
+
+    document.getElementById("lesson-title").textContent = course.title;
+    document.getElementById("lesson-summary").textContent = course.summary;
+    document.getElementById("label-slider-a").textContent = course.sliderALabel || "Parameter A";
+    document.getElementById("label-slider-b").textContent = course.sliderBLabel || "Parameter B";
+
+    const liveBadge = document.getElementById("live-web-badge");
+    if (liveBadge) {
+      liveBadge.textContent = course.sourceUrl ? `Grounded Open Web Source: ${course.sourceUrl}` : "100% Off-Grid Ready Module";
+    }
+
+    // Depth Chips
+    const depthBar = document.getElementById("depth-bar");
+    depthBar.innerHTML = "";
+    OmniCurriculum.DEPTH_LABELS.forEach((lbl, idx) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "depth-chip" + (idx === state.depthIdx ? " active" : "");
+      chip.textContent = lbl;
+      chip.addEventListener("click", () => {
+        state.depthIdx = idx;
+        renderActiveLesson();
+        saveState();
+      });
+      depthBar.appendChild(chip);
+    });
+
+    // Lesson Explanation
+    const contentEl = document.getElementById("lesson-content");
+    contentEl.innerHTML = formatBionic(course.levels[state.depthIdx] || course.levels[0]);
+
+    // Zero-Failure Mastery Check
+    document.getElementById("scenario-prompt").textContent = course.scenario.prompt;
+    const choicesEl = document.getElementById("scenario-choices");
+    const pivotBox = document.getElementById("pivot-box");
+    pivotBox.style.display = "none";
+    choicesEl.innerHTML = "";
+
+    course.scenario.options.forEach((opt) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "choice-btn";
+      b.textContent = opt.text;
+      b.addEventListener("click", () => {
+        pivotBox.style.display = "block";
+        if (opt.mastery) {
+          b.classList.add("mastered");
+          if (!state.masteredIds.includes(course.id)) {
+            state.masteredIds.push(course.id);
+            renderCourseStrip();
+            saveState();
+          }
+          pivotBox.innerHTML = `<strong>Mastery Unlocked!</strong> ${escapeHTML(opt.praise)}`;
+          setMentorSpeech(opt.praise, false);
+        } else {
+          // ZERO FAILURE: Validate intuition & pivot instruction immediately!
+          b.classList.add("pivoted");
+          const pivotMsg = course.pivots[state.pivotIdx % course.pivots.length];
+          state.pivotIdx++;
+          pivotBox.innerHTML =
+            `<strong>Zero-Failure Pedagogical Pivot:</strong> ${escapeHTML(opt.diagnosis)}<br><br>` +
+            `<em>New Teaching Angle:</em> ${escapeHTML(pivotMsg)}`;
+          setMentorSpeech(`${opt.diagnosis} Let's look at it from a clearer angle: ${pivotMsg}`, false);
+        }
+      });
+      choicesEl.appendChild(b);
+    });
+  }
+
+  function triggerManualPivot() {
+    const course = getActiveCourse();
+    const pivotMsg = course.pivots[state.pivotIdx % course.pivots.length];
+    state.pivotIdx++;
+    const pivotBox = document.getElementById("pivot-box");
+    if (pivotBox) {
+      pivotBox.style.display = "block";
+      pivotBox.innerHTML = `<strong>Fresh Angle #${state.pivotIdx} (Infinite Patience Mode):</strong> ${escapeHTML(pivotMsg)}`;
+    }
+    setMentorSpeech(pivotMsg, false);
+  }
+
+  /* -------------------- Avatar Studio Controls -------------------- */
+  function initAvatarStudioUI() {
+    const presetStrip = document.getElementById("preset-strip");
+    presetStrip.innerHTML = "";
+    AVATAR_PRESETS.forEach((p) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-sm";
+      btn.textContent = p.label;
+      btn.addEventListener("click", () => {
+        Object.assign(state.avatar, p.cfg);
+        syncAvatarInputsFromState();
+        avatar3D.setConfig(state.avatar);
+        document.getElementById("avatar-name-badge").textContent = state.avatar.name;
+        saveState();
+      });
+      presetStrip.appendChild(btn);
+    });
+
+    const swatchRow = document.getElementById("skin-swatches");
+    swatchRow.innerHTML = "";
+    SKIN_SWATCHES.forEach((hex) => {
+      const sw = document.createElement("button");
+      sw.type = "button";
+      sw.className = "color-swatch";
+      sw.style.backgroundColor = hex;
+      sw.title = hex;
+      sw.setAttribute("aria-label", "Complexion tone " + hex);
+      sw.addEventListener("click", () => {
+        state.avatar.skinTone = hex;
+        document.getElementById("av-skin-color").value = hex;
+        avatar3D.setConfig(state.avatar);
+        saveState();
+      });
+      swatchRow.appendChild(sw);
+    });
+
+    const bindings = [
+      ["av-name", "name"],
+      ["av-archetype", "archetype"],
+      ["av-heritage", "heritage"],
+      ["av-skin-color", "skinTone"],
+      ["av-age", "ageGroup"],
+      ["av-hair", "hairStyle"],
+      ["av-hair-color", "hairColor"],
+      ["av-outfit", "outfit"],
+      ["av-outfit-color", "outfitColor"],
+      ["av-accent-color", "accentColor"],
+      ["av-eyewear", "eyewear"],
+      ["av-voice-rate", "voiceRate"],
+      ["av-voice-pitch", "voicePitch"]
+    ];
+
+    bindings.forEach(([id, key]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("input", () => {
+        state.avatar[key] = el.value;
+        avatar3D.setConfig(state.avatar);
+        document.getElementById("avatar-name-badge").textContent = state.avatar.name;
+        saveState();
+      });
+    });
+
+    document.getElementById("btn-test-voice").addEventListener("click", () => {
+      speakText(`Hello! I am ${state.avatar.name}, your custom co-persistent instructor. Together, we can master any subject at your pace!`);
+    });
+  }
+
+  function syncAvatarInputsFromState() {
+    const map = {
+      "av-name": state.avatar.name,
+      "av-archetype": state.avatar.archetype,
+      "av-heritage": state.avatar.heritage,
+      "av-skin-color": state.avatar.skinTone,
+      "av-age": state.avatar.ageGroup,
+      "av-hair": state.avatar.hairStyle,
+      "av-hair-color": state.avatar.hairColor,
+      "av-outfit": state.avatar.outfit,
+      "av-outfit-color": state.avatar.outfitColor,
+      "av-accent-color": state.avatar.accentColor,
+      "av-eyewear": state.avatar.eyewear,
+      "av-voice-rate": state.avatar.voiceRate,
+      "av-voice-pitch": state.avatar.voicePitch
+    };
+    Object.keys(map).forEach((id) => {
+      const el = document.getElementById(id);
+      if (el && map[id] !== undefined) el.value = map[id];
+    });
+    document.getElementById("avatar-name-badge").textContent = state.avatar.name;
+  }
+
+  /* -------------------- Maslow Sanctuary & Income Engine -------------------- */
+  function renderMaslowSection() {
+    const diag = OmniMaslow.diagnoseNeeds(state.maslow);
+    const diagEl = document.getElementById("maslow-diagnosis");
+    if (diagEl) {
+      diagEl.textContent = diag.modeRecommendation;
+      // Automatically shift to gentle depth 0 if severe physiological/safety stress detected
+      if (diag.lowestVal <= 3 && state.depthIdx > 1) {
+        state.depthIdx = 0;
+        renderActiveLesson();
+      }
+    }
+
+    const pb = document.getElementById("maslow-playbook");
+    if (pb) {
+      pb.innerHTML = "";
+      OmniMaslow.MASLOW_TIERS.forEach((tier) => {
+        const card = document.createElement("div");
+        card.className = "maslow-tier";
+        card.style.borderInlineStartColor = tier.color;
+        card.innerHTML =
+          `<strong>${escapeHTML(tier.name)}</strong>` +
+          `<div style="font-size:0.82rem;color:var(--text-muted);margin:0.2rem 0 0.45rem;">${escapeHTML(tier.prompt)}</div>` +
+          `<ul style="margin:0;padding-inline-start:1.2rem;font-size:0.84rem;">` +
+          tier.quickActions.map((a) => `<li style="margin-bottom:0.25rem;">${escapeHTML(a)}</li>`).join("") +
+          `</ul>`;
+        pb.appendChild(card);
+      });
+    }
+  }
+
+  /* -------------------- Accessibility & Switch/Dwell I/O -------------------- */
+  function applyAccessibility() {
+    const acc = state.accessibility;
+    document.documentElement.style.setProperty("--font-scale", String((acc.fontScale || 100) / 100));
+    document.body.classList.toggle("dyslexia-mode", !!acc.dyslexia);
+    document.body.classList.toggle("reading-ruler-on", !!acc.ruler);
+    document.body.classList.toggle("reduced-motion", !!acc.reducedMotion);
+
+    if (sonifier) sonifier.enabled = !!acc.sonify;
+
+    // Single-Switch Auto-Scanner
+    if (scanTimer) {
+      clearInterval(scanTimer);
+      scanTimer = null;
+      document.querySelectorAll(".switch-scan-target").forEach((el) => el.classList.remove("switch-scan-target"));
+    }
+    if (acc.switchScan) {
+      scanTimer = setInterval(() => {
+        const focusables = Array.from(
+          document.querySelectorAll("button:not([disabled]), select, input, a[href], canvas[tabindex]")
+        ).filter((el) => el.offsetParent !== null);
+        if (!focusables.length) return;
+        document.querySelectorAll(".switch-scan-target").forEach((el) => el.classList.remove("switch-scan-target"));
+        scanIndex = (scanIndex + 1) % focusables.length;
+        const target = focusables[scanIndex];
+        target.classList.add("switch-scan-target");
+        target.focus({ preventScroll: false });
+      }, Number(acc.scanMs || 1800));
+    }
+  }
+
+  function initAccessibilityEvents() {
+    // Reading Ruler Tracking
+    window.addEventListener("mousemove", (e) => {
+      if (state.accessibility.ruler) {
+        const ruler = document.getElementById("reading-ruler");
+        if (ruler) ruler.style.top = (e.clientY - 20) + "px";
+      }
+    });
+
+    // Dwell-Click (Hover for 1.1s to click without pressing mouse button!)
+    const ring = document.getElementById("dwell-ring");
+    document.addEventListener("mouseover", (e) => {
+      if (!state.accessibility.dwellClick) return;
+      const clickable = e.target.closest("button, .nav-tab, .pillar-card, .choice-btn, .depth-chip");
+      if (!clickable) return;
+      clearTimeout(dwellTimer);
+      if (ring) {
+        const r = clickable.getBoundingClientRect();
+        ring.style.left = (r.left + r.width * 0.5) + "px";
+        ring.style.top = (r.top + r.height * 0.5) + "px";
+        ring.style.display = "block";
+      }
+      dwellTimer = setTimeout(() => {
+        if (ring) ring.style.display = "none";
+        clickable.click();
+      }, 1150);
+    });
+    document.addEventListener("mouseout", () => {
+      clearTimeout(dwellTimer);
+      if (ring) ring.style.display = "none";
+    });
+  }
+
+  /* -------------------- Navigation Tabs -------------------- */
+  function switchTab(tabKey) {
+    const keys = ["learn", "avatar", "research", "maslow", "access"];
+    keys.forEach((k) => {
+      const btn = document.getElementById("tab-" + k);
+      const sec = document.getElementById("view-" + k);
+      const active = k === tabKey;
+      if (btn) btn.setAttribute("aria-selected", active ? "true" : "false");
+      if (sec) sec.classList.toggle("active", active);
+    });
+    if (tabKey === "learn" && sim3D) {
+      setTimeout(() => sim3D.resize(), 30);
+    }
+  }
+
+  function updateNetworkIndicator() {
+    const online = navigator.onLine;
+    const dot = document.getElementById("net-dot");
+    const lbl = document.getElementById("net-status-label");
+    if (dot) dot.classList.toggle("offline", !online);
+    if (lbl) lbl.textContent = online ? "Online + Off-Grid Ready" : "Off-Grid Autonomous Mode";
+  }
+
+  function applyAllStateToUI() {
+    document.documentElement.setAttribute("data-theme", state.theme === "dark" ? "" : state.theme);
+    document.getElementById("theme-select").value = state.theme;
+    document.getElementById("lang-select").value = state.lang;
+    applyLocalization();
+    syncAvatarInputsFromState();
+    if (avatar3D) avatar3D.setConfig(state.avatar);
+    applyAccessibility();
+    renderCourseStrip();
+    renderActiveLesson();
+    renderMaslowSection();
+  }
+
+  /* -------------------- Bootstrapping -------------------- */
+  window.addEventListener("DOMContentLoaded", () => {
+    loadState();
+    initCoPersistenceChannel();
+
+    sonifier = new OmniEngine3D.SpatialSonifier();
+    avatar3D = new OmniEngine3D.Avatar3DStudio(document.getElementById("avatar-canvas"));
+    avatar3D.setConfig(state.avatar);
+
+    sim3D = new OmniEngine3D.Sim3DEngine(
+      document.getElementById("sim3d-canvas"),
+      sonifier,
+      (node) => {
+        const insp = document.getElementById("node-inspector-text");
+        if (insp) insp.textContent = `${node.label}: ${node.detail}`;
+        setMentorSpeech(`${node.label} — ${node.detail}`, false);
+      }
+    );
+
+    // Language Dropdown
+    const langSel = document.getElementById("lang-select");
+    OmniI18n.LANGUAGES.forEach((l) => {
+      const opt = document.createElement("option");
+      opt.value = l.code;
+      opt.textContent = l.label;
+      langSel.appendChild(opt);
+    });
+    langSel.value = state.lang;
+    langSel.addEventListener("change", () => {
+      state.lang = langSel.value;
+      applyLocalization();
+      populateVoices();
+      setMentorSpeech(OmniI18n.getStrings(state.lang).welcome, false);
+      saveState();
+    });
+
+    // Theme Dropdown
+    const themeSel = document.getElementById("theme-select");
+    themeSel.value = state.theme;
+    themeSel.addEventListener("change", () => {
+      state.theme = themeSel.value;
+      document.documentElement.setAttribute("data-theme", state.theme === "dark" ? "" : state.theme);
+      saveState();
+    });
+
+    // Voices
+    populateVoices();
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    // Tabs
+    ["learn", "avatar", "research", "maslow", "access"].forEach((k) => {
+      document.getElementById("tab-" + k).addEventListener("click", () => switchTab(k));
+    });
+    document.getElementById("quick-edit-avatar").addEventListener("click", () => switchTab("avatar"));
+
+    // 3D Viewport Controls
+    document.getElementById("btn-rot-left").addEventListener("click", () => { sim3D.yaw -= 0.28; });
+    document.getElementById("btn-rot-right").addEventListener("click", () => { sim3D.yaw += 0.28; });
+    document.getElementById("btn-zoom-in").addEventListener("click", () => { sim3D.zoom = Math.min(3.0, sim3D.zoom * 1.18); });
+    document.getElementById("btn-zoom-out").addEventListener("click", () => { sim3D.zoom = Math.max(0.45, sim3D.zoom * 0.84); });
+    document.getElementById("btn-explode").addEventListener("click", () => { sim3D.explode = sim3D.explode > 0.1 ? 0 : 0.65; });
+    document.getElementById("btn-autorotate").addEventListener("click", () => { sim3D.autoRotate = !sim3D.autoRotate; });
+    document.getElementById("btn-reset-cam").addEventListener("click", () => { sim3D.resetCamera(); });
+    document.getElementById("btn-sonify").addEventListener("click", () => {
+      state.accessibility.sonify = !state.accessibility.sonify;
+      document.getElementById("acc-sonify").checked = state.accessibility.sonify;
+      applyAccessibility();
+      setMentorSpeech(
+        state.accessibility.sonify
+          ? "3D Spatial Audio Sonification ON: Hover or click 3D spheres to hear stereo pitch elevation!"
+          : "3D Spatial Audio Sonification paused.",
+        false
+      );
+    });
+
+    document.getElementById("slider-a").addEventListener("input", (e) => { sim3D.paramA = Number(e.target.value); });
+    document.getElementById("slider-b").addEventListener("input", (e) => { sim3D.paramB = Number(e.target.value); });
+
+    // Mentor Audio & Pivot Controls
+    document.getElementById("btn-speak").addEventListener("click", () => {
+      const c = getActiveCourse();
+      speakText(`${c.title}. ${c.levels[state.depthIdx]}`);
+    });
+    document.getElementById("btn-stop-speak").addEventListener("click", () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      if (avatar3D) avatar3D.speaking = false;
+    });
+    document.getElementById("btn-voice-in").addEventListener("click", startVoiceInput);
+    document.getElementById("btn-instant-pivot").addEventListener("click", triggerManualPivot);
+    document.getElementById("btn-next-pivot").addEventListener("click", triggerManualPivot);
+
+    // Chat
+    document.getElementById("btn-chat-send").addEventListener("click", () => {
+      const inp = document.getElementById("chat-input");
+      const val = inp.value;
+      inp.value = "";
+      handleVoiceOrChatCommand(val, false);
+    });
+    document.getElementById("chat-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("btn-chat-send").click();
+    });
+
+    // Self-Designing Universal Subject Architect
+    document.getElementById("btn-design-course").addEventListener("click", async () => {
+      const inp = document.getElementById("custom-subject-input");
+      const raw = inp.value.trim();
+      if (!raw) return;
+      setMentorSpeech(`Self-designing a custom 5-level interactive 3D course on "${raw}"... checking live open-access sources if online!`, false);
+      const live = await OmniCurriculum.fetchLiveTopicKnowledge(raw, state.lang);
+      const course = OmniCurriculum.synthesizeCustomCourse(raw, live);
+      course.sourceUrl = live.sourceUrl || "";
+      state.customCourses = state.customCourses.filter((c) => c.id !== course.id);
+      state.customCourses.push(course);
+      state.activeCourseId = course.id;
+      state.depthIdx = 0;
+      inp.value = "";
+      renderCourseStrip();
+      renderActiveLesson();
+      saveState();
+      setMentorSpeech(`Your custom 3D course on "${course.title}" is ready! Rotate its 3D concept sculpture or switch between all 5 mastery levels.`, false);
+    });
+
+    // Avatar Studio
+    initAvatarStudioUI();
+
+    // Research & Grant Studio
+    document.getElementById("btn-research-search").addEventListener("click", async () => {
+      const q = document.getElementById("research-query").value.trim() || "Embodied AI Agriculture";
+      const out = document.getElementById("research-output");
+      out.textContent = `Searching open scholarly knowledge for "${q}"...`;
+      const live = await OmniCurriculum.fetchLiveTopicKnowledge(q, state.lang);
+      if (live.online && (live.summary || live.papers.length)) {
+        const lines = [
+          `=== LIVE OPEN-SCIENCE DISCOVERY: ${q.toUpperCase()} ===`,
+          live.summary ? `\nDomain Synthesis:\n${live.summary}` : "",
+          live.papers.length
+            ? `\nPeer-Reviewed OpenAlex Literature:\n` + live.papers.map((p, i) => `${i + 1}. ${p.title} (${p.year || "n.d."}) ${p.url}`).join("\n")
+            : ""
+        ];
+        out.textContent = lines.join("\n");
+      } else {
+        out.textContent = `Off-Grid Research Synthesis for "${q}":\n• Define measurable baseline metrics & resource budgets.\n• Formulate 1 falsifiable causal hypothesis.\n• Design multi-seed ablation isolating each architectural module.\n(Reconnect to internet anytime to pull live arXiv/OpenAlex citations!)`;
+      }
+    });
+
+    document.getElementById("btn-gen-paper").addEventListener("click", () => {
+      document.getElementById("research-output").textContent = OmniCurriculum.generateResearchBlueprint(
+        "paper",
+        document.getElementById("res-domain").value,
+        document.getElementById("res-problem").value,
+        document.getElementById("res-impact").value
+      );
+    });
+
+    document.getElementById("btn-gen-grant").addEventListener("click", () => {
+      document.getElementById("research-output").textContent = OmniCurriculum.generateResearchBlueprint(
+        "grant",
+        document.getElementById("res-domain").value,
+        document.getElementById("res-problem").value,
+        document.getElementById("res-impact").value
+      );
+    });
+
+    // Maslow Sliders & Breath Reset & Income Generator
+    [
+      ["m-phys", "physiological"],
+      ["m-safe", "safety"],
+      ["m-belong", "belonging"],
+      ["m-esteem", "esteem"],
+      ["m-actual", "actualization"]
+    ].forEach(([id, key]) => {
+      const sl = document.getElementById(id);
+      sl.value = state.maslow[key];
+      sl.addEventListener("input", () => {
+        state.maslow[key] = Number(sl.value);
+        renderMaslowSection();
+        saveState();
+      });
+    });
+
+    document.getElementById("btn-breath-reset").addEventListener("click", () => {
+      sonifier.playBreathTone(261.63, 3.5);
+      setMentorSpeech("Breathe in gently for 4 seconds... hold softly for 7... and release slowly for 8. You are safe, capable, and never behind.", true);
+    });
+
+    document.getElementById("btn-gen-income").addEventListener("click", () => {
+      const course = getActiveCourse();
+      const skillInput = document.getElementById("inc-skill").value.trim() || course.title;
+      const bp = OmniMaslow.generateIncomeBlueprint({
+        skill: skillInput,
+        environment: document.getElementById("inc-env").value,
+        hours: document.getElementById("inc-hours").value
+      });
+      document.getElementById("income-output").textContent = bp;
+    });
+
+    document.getElementById("btn-copy-income").addEventListener("click", () => {
+      const txt = document.getElementById("income-output").textContent;
+      if (navigator.clipboard && txt) navigator.clipboard.writeText(txt);
+      setMentorSpeech("Copied your Livelihood & Outreach Blueprint to the clipboard!", false);
+    });
+
+    // Accessibility Bindings
+    initAccessibilityEvents();
+    const accChecks = [
+      ["acc-dyslexia", "dyslexia"],
+      ["acc-bionic", "bionic"],
+      ["acc-ruler", "ruler"],
+      ["acc-reduced-motion", "reducedMotion"],
+      ["acc-switch-scan", "switchScan"],
+      ["acc-dwell", "dwellClick"],
+      ["acc-sonify", "sonify"]
+    ];
+    accChecks.forEach(([id, key]) => {
+      const el = document.getElementById(id);
+      el.checked = !!state.accessibility[key];
+      el.addEventListener("change", () => {
+        state.accessibility[key] = el.checked;
+        applyAccessibility();
+        renderActiveLesson();
+        saveState();
+      });
+    });
+
+    const fontSlider = document.getElementById("acc-font-scale");
+    fontSlider.value = state.accessibility.fontScale || 100;
+    fontSlider.addEventListener("input", () => {
+      state.accessibility.fontScale = Number(fontSlider.value);
+      applyAccessibility();
+      saveState();
+    });
+
+    const ollamaInp = document.getElementById("ollama-url");
+    ollamaInp.value = state.ollamaUrl || "";
+    ollamaInp.addEventListener("change", () => {
+      state.ollamaUrl = ollamaInp.value.trim();
+      saveState();
+      logCoPersist("Updated optional local LLM endpoint.");
+    });
+
+    // Co-Persistence Export / Import / Share Link
+    document.getElementById("btn-export-state").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `omnimentor-${state.avatar.name.toLowerCase().replace(/\s+/g, "-")}.copersist.json`;
+      a.click();
+      logCoPersist("Exported Co-Persistence Capsule (.copersist.json).");
+    });
+
+    document.getElementById("file-import-state").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(String(reader.result));
+          Object.assign(state, imported);
+          applyAllStateToUI();
+          saveState();
+          logCoPersist("Imported Co-Persistence Capsule successfully!");
+        } catch (_) {
+          logCoPersist("Could not parse capsule file.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("btn-share-link").addEventListener("click", () => {
+      const compact = {
+        lang: state.lang,
+        activeCourseId: state.activeCourseId,
+        customCourses: state.customCourses.slice(-2),
+        avatar: state.avatar
+      };
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(compact))));
+      const url = window.location.href.split("#")[0] + "#seed=" + encodeURIComponent(encoded);
+      document.getElementById("share-link-box").value = url;
+      if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+      logCoPersist("Generated & copied shareable Co-Persistent Seed URL!");
+    });
+
+    // Network status & Service Worker
+    updateNetworkIndicator();
+    window.addEventListener("online", updateNetworkIndicator);
+    window.addEventListener("offline", updateNetworkIndicator);
+
+    if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+
+    applyAllStateToUI();
+    setMentorSpeech(OmniI18n.getStrings(state.lang).welcome, false);
+    appendChat("mentor", "Ask me anything—about WSU's 4 AI Pillars, Ph.D. research & grants, or ANY custom craft, trade, science, art, or livelihood skill!");
+  });
+})();
+
+</script>
+</body>
+</html>

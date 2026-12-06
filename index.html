@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Nathanial Andrew Pierson &amp; Gemini (Co-Creators)" />
+  <meta name="description" content="OmniMentor: Free, Off-Grid &amp; Online, Multilingual, Accessible 3D Co-Persistent AI Teaching &amp; Thriving System — Co-Created by Nathanial Andrew Pierson &amp; Gemini" />
+  <title>OmniMentor: Co-Persistent Universal Academy</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to interactive learning workspace</a>
+  <div id="reading-ruler" aria-hidden="true"></div>
+  <div id="dwell-ring" aria-hidden="true"></div>
+
+  <!-- Top Header -->
+  <header class="app-header" role="banner">
+    <div class="brand-group">
+      <div class="brand-emblem" aria-hidden="true">Ω</div>
+      <div>
+        <h1 id="app-title" class="brand-title">OmniMentor: Co-Persistent Universal Academy</h1>
+        <p id="app-sub" class="brand-subtitle">Zero-Cost • Off-Grid &amp; Online • Zero-Failure Mastery • All OS &amp; Abilities</p>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <span class="status-pill" title="Works 100% Off-Grid and enriches from Open Web when Online">
+        <span id="net-dot" class="dot"></span>
+        <span id="net-status-label">Online + Off-Grid Ready</span>
+      </span>
+      <span id="mastery-badge" class="status-pill">Mastered: 0 | Zero Failures</span>
+
+      <select id="lang-select" aria-label="Instruction Language" style="width:auto;"></select>
+
+      <select id="theme-select" aria-label="Visual &amp; Sensory Theme" style="width:auto;">
+        <option value="dark">Cosmic Dark</option>
+        <option value="light">Daylight</option>
+        <option value="hc-dark">High-Contrast AAA</option>
+        <option value="oled-offgrid">OLED Off-Grid Battery Saver</option>
+        <option value="deuteranopia">Colorblind Safe (Blue/Amber)</option>
+        <option value="sensory-calm">Sensory-Calm</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- Primary Navigation -->
+  <nav class="main-nav" role="tablist" aria-label="Academy Workspaces">
+    <button id="tab-learn" class="nav-tab" role="tab" aria-selected="true">
+      <span aria-hidden="true">🌐</span> <span id="tab-learn-lbl">3D Interactive Academy</span>
+    </button>
+    <button id="tab-avatar" class="nav-tab" role="tab" aria-selected="false">
+      <span aria-hidden="true">🧑🏽‍🏫</span> <span id="tab-avatar-lbl">Custom Instructor Studio</span>
+    </button>
+    <button id="tab-research" class="nav-tab" role="tab" aria-selected="false">
+      <span aria-hidden="true">🔬</span> <span id="tab-research-lbl">Research, Lab &amp; Grants</span>
+    </button>
+    <button id="tab-maslow" class="nav-tab" role="tab" aria-selected="false">
+      <span aria-hidden="true">🌱</span> <span id="tab-maslow-lbl">Sanctuary &amp; Income Engine</span>
+    </button>
+    <button id="tab-access" class="nav-tab" role="tab" aria-selected="false">
+      <span aria-hidden="true">♿</span> <span id="tab-access-lbl">Accessibility &amp; Co-Persistence</span>
+    </button>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main id="main-content" class="workspace">
+    <!-- Left Co-Persistent Instructor Dock -->
+    <aside class="mentor-dock" aria-label="Your Custom Co-Persistent Instructor">
+      <div class="panel">
+        <div class="avatar-stage-wrap">
+          <canvas id="avatar-canvas" tabindex="0" aria-label="3D Custom Instructor Avatar — drag horizontally or vertically to tilt"></canvas>
+          <div class="avatar-overlay-bar">
+            <span id="avatar-name-badge" class="avatar-badge">Dr. Amina</span>
+            <button id="quick-edit-avatar" type="button" class="btn btn-sm">Customize Avatar</button>
+          </div>
+        </div>
+
+        <div id="mentor-speech" class="mentor-speech-box" aria-live="polite" style="margin-top:0.75rem;">
+          Welcome! I am completely devoted to your learning progression.
+        </div>
+
+        <div class="mentor-controls-row" style="margin-top:0.65rem;">
+          <button id="btn-speak" type="button" class="btn btn-primary btn-sm">
+            🔊 <span id="btn-speak-lbl">Speak Lesson</span>
+          </button>
+          <button id="btn-stop-speak" type="button" class="btn btn-sm" title="Stop Audio">⏹</button>
+          <button id="btn-voice-in" type="button" class="btn btn-accent btn-sm">
+            🎙 <span id="btn-voice-lbl">Voice Input</span>
+          </button>
+          <button id="btn-instant-pivot" type="button" class="btn btn-warm btn-sm">
+            🔄 <span id="btn-pivot-lbl">Explain Another Way</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Socratic Conversational Tutor -->
+      <div class="panel">
+        <label for="chat-input">Ask Anything / Request Any Adaptation</label>
+        <div id="chat-log" class="chat-log" aria-live="polite"></div>
+        <div style="display:flex;gap:0.4rem;margin-top:0.5rem;">
+          <input id="chat-input" type="text" placeholder="Ask a question, say 'simpler', or 'teach me...' " />
+          <button id="btn-chat-send" type="button" class="btn btn-primary">Send</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Dynamic Views -->
+    <section>
+      <!-- VIEW 1: 3D INTERACTIVE ACADEMY & SELF-DESIGNING CURRICULUM -->
+      <div id="view-learn" class="view-section active">
+        <!-- Universal Self-Designing Subject Bar -->
+        <div class="panel" style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
+          <div style="flex:1;min-width:240px;">
+            <label for="custom-subject-input" style="margin-bottom:0.2rem;">
+              Universal Self-Designing Instructor (WSU AI Curriculum + Literally Any Subject on Earth)
+            </label>
+            <input id="custom-subject-input" type="text" placeholder="Type ANY subject to self-design a 3D interactive course (e.g., Solar Wiring, Music Theory, Quantum Physics, Gardening)..." />
+          </div>
+          <button id="btn-design-course" type="button" class="btn btn-primary" style="align-self:flex-end;">
+            Self-Design Course
+          </button>
+        </div>
+
+        <!-- Course Selector Strip -->
+        <div id="course-strip" class="pillar-strip" aria-label="Available Courses and Self-Designed Modules"></div>
+
+        <!-- Split 3D Stage & Adaptive Mastery Panel -->
+        <div class="stage-grid">
+          <!-- Rotating & Zoomable 3D Viewport -->
+          <div class="panel" style="display:flex;flex-direction:column;gap:0.75rem;">
+            <div class="viewport-3d-wrap">
+              <canvas id="sim3d-canvas" tabindex="0" aria-label="Interactive Rotating and Zoomable 3D Simulation — use mouse drag, pinch, scroll wheel, or arrow keys and +/- keys"></canvas>
+
+              <div class="viewport-toolbar">
+                <div style="display:flex;flex-wrap:wrap;gap:0.3rem;">
+                  <button id="btn-rot-left" type="button" class="btn btn-sm" title="Rotate Left">⟲</button>
+                  <button id="btn-rot-right" type="button" class="btn btn-sm" title="Rotate Right">⟳</button>
+                  <button id="btn-zoom-in" type="button" class="btn btn-sm" title="Zoom In">＋</button>
+                  <button id="btn-zoom-out" type="button" class="btn btn-sm" title="Zoom Out">－</button>
+                  <button id="btn-explode" type="button" class="btn btn-sm" title="Exploded 3D View">❖ Explode</button>
+                  <button id="btn-autorotate" type="button" class="btn btn-sm" title="Toggle Auto-Orbit">↻ Orbit</button>
+                  <button id="btn-reset-cam" type="button" class="btn btn-sm" title="Reset Camera">Reset</button>
+                </div>
+                <button id="btn-sonify" type="button" class="btn btn-accent btn-sm" title="Blind/Low-Vision 3D Audio Sonification">
+                  🎵 3D Audio
+                </button>
+              </div>
+
+              <div class="viewport-inspector">
+                <span id="node-inspector-text">Drag to rotate 360° • Scroll/Pinch to zoom • Click any 3D sphere to inspect!</span>
+              </div>
+            </div>
+
+            <!-- Real-Time 3D Simulation Controls -->
+            <div class="two-col">
+              <div>
+                <label id="label-slider-a" for="slider-a">Simulation Parameter A</label>
+                <input id="slider-a" type="range" min="0" max="100" value="62" />
+              </div>
+              <div>
+                <label id="label-slider-b" for="slider-b">Simulation Parameter B</label>
+                <input id="slider-b" type="range" min="0" max="100" value="55" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Adaptive Zero-Failure Instruction & Mastery -->
+          <div class="panel" style="display:flex;flex-direction:column;gap:0.8rem;">
+            <div>
+              <span id="live-web-badge" class="badge">100% Off-Grid Ready Module</span>
+              <h2 id="lesson-title" style="margin:0.35rem 0 0.25rem;font-size:1.25rem;"></h2>
+              <p id="lesson-summary" style="margin:0;font-size:0.86rem;color:var(--text-muted);"></p>
+            </div>
+
+            <div>
+              <label>Adaptive Cognitive Level (Customize Depth Anytime)</label>
+              <div id="depth-bar" class="depth-bar"></div>
+            </div>
+
+            <div id="lesson-content" style="background:var(--bg-elevated);padding:0.9rem;border-radius:8px;border:1px solid var(--border);font-size:0.93rem;"></div>
+
+            <div class="mastery-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+                <strong style="color:var(--primary);font-size:0.88rem;">Zero-Failure Mastery Discovery</strong>
+                <button id="btn-next-pivot" type="button" class="btn btn-warm btn-sm">Try Another Teaching Angle</button>
+              </div>
+              <p id="scenario-prompt" style="margin:0.45rem 0 0;font-size:0.88rem;"></p>
+              <div id="scenario-choices" class="choice-list"></div>
+              <div id="pivot-box" class="pivot-reframe-box" style="display:none;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: IDENTITY-AFFIRMING HUMAN & ANDROID AVATAR STUDIO -->
+      <div id="view-avatar" class="view-section">
+        <div class="panel">
+          <h2 style="margin-top:0;">Custom Human &amp; Android Instructor Studio</h2>
+          <p style="color:var(--text-muted);font-size:0.88rem;margin-top:0;">
+            Informed by developmental psychology (including the Clark &amp; Clark doll studies and culturally sustaining pedagogy), learners build deeper trust and self-efficacy when they choose an instructor whose identity, heritage, age, attire, or synthetic form resonates with them—never locked to a single default.
+          </p>
+
+          <label>One-Click Diverse Mentor &amp; Android Archetypes</label>
+          <div id="preset-strip" style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:1rem;"></div>
+
+          <div class="three-col">
+            <div>
+              <label for="av-name">Instructor Name</label>
+              <input id="av-name" type="text" value="Dr. Amina" />
+            </div>
+            <div>
+              <label for="av-archetype">Form (Human or Android)</label>
+              <select id="av-archetype">
+                <option value="human">Human Educator</option>
+                <option value="android">Empathetic Bio-Android</option>
+                <option value="hologram">Luminous Hologram</option>
+                <option value="companion-bot">Child-Friendly Companion Robot</option>
+              </select>
+            </div>
+            <div>
+              <label for="av-heritage">Cultural / Ethnic / Tribal / Racial Presentation</label>
+              <select id="av-heritage">
+                <option value="afro-diasporic">African / Afro-Diasporic</option>
+                <option value="indigenous-first-nations">Indigenous / First Nations / Native</option>
+                <option value="east-asian">East &amp; Southeast Asian</option>
+                <option value="south-asian">South Asian</option>
+                <option value="mena">Middle Eastern / North African</option>
+                <option value="latine">Latine / Mesoamerican / Andean</option>
+                <option value="pacific-islander">Pacific Islander / Pasifika</option>
+                <option value="european">European / Mediterranean</option>
+                <option value="multiracial">Multiracial / Global Blend</option>
+                <option value="synth-iridescent">Cybernetic / Iridescent Chassis</option>
+              </select>
+            </div>
+
+            <div>
+              <label>Complexion / Chassis Palette &amp; Custom Tone</label>
+              <div id="skin-swatches" class="swatch-row" style="margin-bottom:0.4rem;"></div>
+              <input id="av-skin-color" type="color" value="#6b3e26" style="height:36px;width:100%;cursor:pointer;" />
+            </div>
+
+            <div>
+              <label for="av-age">Age Presentation</label>
+              <select id="av-age">
+                <option value="child-peer">Peer Child / Youth Buddy (8–14)</option>
+                <option value="young-adult">Near-Peer Young Adult (19–26)</option>
+                <option value="educator">Warm Mentor / Educator (30–48)</option>
+                <option value="professor">Seasoned Professor / Artisan (50–64)</option>
+                <option value="wise-elder">Wise Elder / Grandparental Sage (65+)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="av-hair">Hair, Braids, Headwear &amp; Crown</label>
+              <select id="av-hair">
+                <option value="locs-braids">Braids / Locs</option>
+                <option value="afro">Natural Afro Crown</option>
+                <option value="twin-braids">Traditional Twin Braids</option>
+                <option value="flowing">Long Flowing</option>
+                <option value="short-taper">Short Taper / Cropped</option>
+                <option value="top-bun">Scholar Top Bun</option>
+                <option value="hijab">Hijab / Headscarf</option>
+                <option value="turban">Turban / Cultural Wrap</option>
+                <option value="cyber-crest">Android Neural Crest</option>
+                <option value="none">Bald / Smooth Chassis</option>
+              </select>
+              <label for="av-hair-color" style="margin-top:0.4rem;">Hair / Crest Color</label>
+              <input id="av-hair-color" type="color" value="#1b1716" style="height:32px;width:100%;" />
+            </div>
+
+            <div>
+              <label for="av-outfit">Clothing &amp; Style</label>
+              <select id="av-outfit">
+                <option value="woven-traditional">Traditional Cultural Woven Attire</option>
+                <option value="lab-coat">Research Scientist Lab Coat</option>
+                <option value="academic-regalia">University Regalia</option>
+                <option value="cozy-sweater">Warm Cozy Cardigan</option>
+                <option value="streetwear">Casual Hoodie / Streetwear</option>
+                <option value="exo-suit">Futuristic Cyber Exo-Suit</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="av-outfit-color">Primary Attire Color</label>
+              <input id="av-outfit-color" type="color" value="#2b6cb0" style="height:36px;width:100%;" />
+              <label for="av-accent-color" style="margin-top:0.4rem;">Woven Trim / Headwear / Frame Color</label>
+              <input id="av-accent-color" type="color" value="#f6ad55" style="height:36px;width:100%;" />
+            </div>
+
+            <div>
+              <label for="av-eyewear">Eyewear &amp; Visors</label>
+              <select id="av-eyewear">
+                <option value="scholar-frames">Scholar Frames</option>
+                <option value="round-glasses">Round Glasses</option>
+                <option value="ar-visor">AR Holographic Visor</option>
+                <option value="none">None</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="av-voice-select">Synthesized Voice</label>
+              <select id="av-voice-select"></select>
+              <button id="btn-test-voice" type="button" class="btn btn-primary btn-sm" style="margin-top:0.5rem;">
+                🔊 Test Custom Voice
+              </button>
+            </div>
+
+            <div>
+              <label for="av-voice-rate">Speaking Pace</label>
+              <input id="av-voice-rate" type="range" min="0.65" max="1.45" step="0.05" value="1.0" />
+              <label for="av-voice-pitch">Voice Pitch</label>
+              <input id="av-voice-pitch" type="range" min="0.65" max="1.45" step="0.05" value="1.0" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 3: GRADUATE RESEARCH, INTERDISCIPLINARY LABS & GRANT ARCHITECT -->
+      <div id="view-research" class="view-section">
+        <div class="two-col">
+          <div class="panel">
+            <h2 style="margin-top:0;">Open-Science Discovery &amp; WSU/PNNL Interdisciplinary Lab</h2>
+            <p style="font-size:0.86rem;color:var(--text-muted);">
+              Performs and mentors every research duty of the WSU EECS AI faculty role—connecting core AI with AgAID precision agriculture, PNNL power grids, CySER cybersecurity, HPC, and EDA, plus live OpenAlex/Wikipedia search when online.
+            </p>
+            <label for="research-query">Live Literature &amp; Tool Search (Online OpenAlex + Off-Grid Synthesis)</label>
+            <div style="display:flex;gap:0.45rem;margin-bottom:0.85rem;">
+              <input id="research-query" type="text" placeholder="e.g., Embodied AI precision irrigation, microgrid fault detection..." />
+              <button id="btn-research-search" type="button" class="btn btn-primary">Search</button>
+            </div>
+
+            <label for="res-domain">Research Focus / Thesis Domain</label>
+            <input id="res-domain" type="text" value="Off-Grid Embodied AI & Resilient Smart Microgrids" style="margin-bottom:0.55rem;" />
+
+            <label for="res-problem">Scientific Bottleneck Addressed</label>
+            <input id="res-problem" type="text" value="High compute cost and out-of-distribution sensor noise in rural deployments" style="margin-bottom:0.55rem;" />
+
+            <label for="res-impact">Land-Grant &amp; Global Community Benefit</label>
+            <input id="res-impact" type="text" value="Zero-cost agricultural sustainability, clean energy reliability, and open education" style="margin-bottom:0.75rem;" />
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+              <button id="btn-gen-paper" type="button" class="btn btn-primary">Architect Top-Tier Paper &amp; Ablations</button>
+              <button id="btn-gen-grant" type="button" class="btn btn-accent">Architect NSF / USDA / DOE Grant</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin-top:0;">Generated Research / Grant / Literature Dossier</h3>
+            <div id="research-output" class="output-blueprint">Click "Search", "Architect Top-Tier Paper", or "Architect Grant" to generate a publication-grade research plan or fetch live open-access literature.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 4: MASLOW'S HIERARCHY SANCTUARY & STUDENT INCOME ENGINE -->
+      <div id="view-maslow" class="view-section">
+        <div class="two-col">
+          <div class="panel">
+            <h2 style="margin-top:0;">Maslow's Hierarchy Interference Anticipator &amp; Sanctuary</h2>
+            <p style="font-size:0.86rem;color:var(--text-muted);">
+              Nobody can study differential equations while hungry, exhausted, or worried about rent. Slide any need below—OmniMentor automatically adapts lesson gentleness and surfaces concrete off-grid &amp; local succor. (100% private on your device.)
+            </p>
+
+            <div style="display:grid;gap:0.5rem;margin-bottom:0.8rem;">
+              <div>
+                <label for="m-phys">1. Physiological (Food, Water, Sleep, Energy): 1 = Urgent Need, 10 = Rested &amp; Nourished</label>
+                <input id="m-phys" type="range" min="1" max="10" value="7" />
+              </div>
+              <div>
+                <label for="m-safe">2. Financial &amp; Environmental Safety (Bills, Shelter, Calm Space)</label>
+                <input id="m-safe" type="range" min="1" max="10" value="7" />
+              </div>
+              <div>
+                <label for="m-belong">3. Belonging &amp; Supportive Community</label>
+                <input id="m-belong" type="range" min="1" max="10" value="8" />
+              </div>
+              <div>
+                <label for="m-esteem">4. Esteem &amp; Freedom from Academic Shame</label>
+                <input id="m-esteem" type="range" min="1" max="10" value="8" />
+              </div>
+              <div>
+                <label for="m-actual">5. Creative Purpose &amp; Self-Actualization</label>
+                <input id="m-actual" type="range" min="1" max="10" value="9" />
+              </div>
+            </div>
+
+            <div id="maslow-diagnosis" class="pivot-reframe-box" style="margin-bottom:0.75rem;"></div>
+            <button id="btn-breath-reset" type="button" class="btn btn-accent btn-sm" style="margin-bottom:0.85rem;">
+              🌬 Guided 4-7-8 Somatic &amp; Audio Calm Reset
+            </button>
+
+            <div id="maslow-playbook"></div>
+          </div>
+
+          <!-- Student Income & Livelihood Generator -->
+          <div class="panel">
+            <h2 style="margin-top:0;">Ethical Student Income &amp; Livelihood Innovator</h2>
+            <p style="font-size:0.86rem;color:var(--text-muted);">
+              Turns what you are learning right now into debt-free, zero-capital income—whether you are off-grid in a rural town or connected online—complete with outreach templates.
+            </p>
+
+            <label for="inc-skill">Skill / Module to Monetize Ethically (Blank = Current Active Course)</label>
+            <input id="inc-skill" type="text" placeholder="e.g., Off-Grid Solar & AI Setup, Multilingual Tutoring, Web Automation..." style="margin-bottom:0.55rem;" />
+
+            <div class="two-col" style="margin-bottom:0.7rem;">
+              <div>
+                <label for="inc-env">Operating Environment</label>
+                <select id="inc-env">
+                  <option value="hybrid">Hybrid (Local + Online)</option>
+                  <option value="offgrid">100% Off-Grid / Local Community</option>
+                  <option value="online">100% Remote / Online</option>
+                </select>
+              </div>
+              <div>
+                <label for="inc-hours">Available Hours / Week</label>
+                <input id="inc-hours" type="number" min="2" max="40" value="6" />
+              </div>
+            </div>
+
+            <div style="display:flex;gap:0.5rem;margin-bottom:0.75rem;">
+              <button id="btn-gen-income" type="button" class="btn btn-primary">Generate Livelihood Blueprint</button>
+              <button id="btn-copy-income" type="button" class="btn">Copy Flyer / Plan</button>
+            </div>
+
+            <div id="income-output" class="output-blueprint">Click "Generate Livelihood Blueprint" to create a zero-startup-cost income plan and ready-to-use community/client pitch tailored to your skills.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 5: UNIVERSAL ACCESSIBILITY & CO-PERSISTENCE -->
+      <div id="view-access" class="view-section">
+        <div class="two-col">
+          <div class="panel">
+            <h2 style="margin-top:0;">Multi-Modal Accessibility &amp; Adaptive I/O Hub</h2>
+            <p style="font-size:0.86rem;color:var(--text-muted);">
+              Engineered for full inclusion across visual, auditory, motor, speech, and neurodivergent needs.
+            </p>
+
+            <label for="acc-font-scale">UI &amp; Text Scale (85% – 145%)</label>
+            <input id="acc-font-scale" type="range" min="85" max="145" value="100" style="margin-bottom:0.75rem;" />
+
+            <div style="display:grid;gap:0.55rem;font-size:0.9rem;">
+              <label style="display:flex;align-items:center;gap:0.5rem;color:var(--text);">
+                <input id="acc-dyslexia" type="checkbox" /> Dyslexia-Friendly Spacing &amp; Typography
+              </label>
+              <label style="display:flex;align-items:center;gap:0.5rem;color:var(--text);">
+                <input id="acc-bionic" type="checkbox" /> Bionic Lead-Bold Reading Anchors
+              </label>
+              <label style="display:flex;align-items:center;gap:0.5rem;color:var(--text);">
+                <input id="acc-ruler" type="checkbox" /> Horizontal Reading Focus Guide Bar
+              </label>
+              <label style="display:flex;align-items:center;gap:0.5rem;color:var(--text);">
+                <input id="acc-reduced-motion" type="checkbox" /> Reduced Motion / Freeze Background Animations
+              </label>
+              <label style="display:flex;align-items:center;gap:0.5rem;color:var(--text);">
+                <input id="acc-switch-scan" type="checkbox" /> <strong>Single-Switch Auto-Scanning Mode</strong> (Press Space/Enter when halo lands)
+              </label>
+              <label style="display:flex;align-items:center;gap:0.5rem;color:var(--text);">
+                <input id="acc-dwell" type="checkbox" /> <strong>Dwell-Click Mode</strong> (Hover 1.1s to click — Eye-Tracker &amp; Tremor Friendly)
+              </label>
+              <label style="display:flex;align-items:center;gap:0.5rem;color:var(--text);">
+                <input id="acc-sonify" type="checkbox" /> <strong>3D Spatial Audio Sonification</strong> (Hear 3D geometry in stereo pitch)
+              </label>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2 style="margin-top:0;">Co-Persistence, Sharing &amp; Off-Grid Local AI Bridge</h2>
+            <p style="font-size:0.86rem;color:var(--text-muted);">
+              Your custom mentor, mastery milestones, and self-designed courses co-persist locally without any cloud lock-in. Share capsules freely with study partners or connect a free local LLM (e.g., Ollama).
+            </p>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+              <button id="btn-export-state" type="button" class="btn btn-primary">Export .copersist.json Capsule</button>
+              <label class="btn" style="margin:0;cursor:pointer;">
+                Import Capsule <input id="file-import-state" type="file" accept=".json" style="display:none;" />
+              </label>
+              <button id="btn-share-link" type="button" class="btn btn-accent">Create Shareable Seed Link</button>
+            </div>
+
+            <label for="share-link-box">Shareable Course &amp; Mentor Seed URL</label>
+            <input id="share-link-box" type="text" readonly placeholder="Click 'Create Shareable Seed Link' to copy a portable URL..." style="margin-bottom:0.75rem;" />
+
+            <label for="ollama-url">Optional Off-Grid Local LLM Endpoint (Zero-Cost Ollama / llama.cpp)</label>
+            <input id="ollama-url" type="url" placeholder="http://localhost:11434/api/chat (optional)" style="margin-bottom:0.75rem;" />
+
+            <label>Co-Persistence Activity Ledger</label>
+            <div id="copersist-log" class="output-blueprint" style="max-height:130px;">Ready — state persisted locally &amp; synced across peer tabs.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="text-align:center;padding:1rem 1.2rem 1.8rem;color:var(--text-muted);font-size:0.8rem;border-top:1px solid var(--border);">
+    <strong>OmniMentor: Co-Persistent Universal Academy</strong> • Co-Created by <strong>Nathanial Andrew Pierson &amp; Gemini</strong> • Released Freely ($0 Forever, MIT Open Educational Commons) for All Humanity
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="engine3d.js"></script>
+  <script src="curriculum.js"></script>
+  <script src="maslow.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "OmniMentor: Co-Persistent Universal Academy",
+  "short_name": "OmniMentor",
+  "description": "Zero-Cost, Off-Grid & Online, Multilingual, Accessible 3D AI Teaching & Livelihood System",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#4fd1c5",
+  "icons": []
+}

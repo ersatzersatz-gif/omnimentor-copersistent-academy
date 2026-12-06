@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use, adapt, or share OmniMentor, please cite both co-creators as below."
+title: "OmniMentor: Co-Persistent Universal Academy"
+abstract: "A zero-cost, cross-platform, off-grid and online 3D interactive teaching, open-science research, multi-modal accessibility, and Maslow livelihood system."
+authors:
+  - family-names: "Pierson"
+    given-names: "Nathanial Andrew"
+  - name: "Gemini"
+version: 1.0.0
+date-released: 2026-12-06
+license: MIT
+keywords:
+  - artificial-intelligence
+  - education
+  - co-persistence
+  - off-grid
+  - accessibility
+  - 3d-simulation
+  - open-science
